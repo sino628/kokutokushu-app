@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="航空特ナビ">
+<meta name="theme-color" content="#0284c7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230284c7'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230284c7'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
+<title>航空特殊無線技士 合格ナビ（2026-2027最新法改正対応・全150問）</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --primary-soft: #e0f2fe;
+    --accent: #0ea5e9;
+    --success: #059669;
+    --success-soft: #d1fae5;
+    --danger: #e11d48;
+    --danger-soft: #ffe4e6;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f1f5f9;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --primary-soft: #0c4a6e;
+    --accent: #7dd3fc;
+    --success: #34d399;
+    --success-soft: #064e3b;
+    --danger: #fb7185;
+    --danger-soft: #4c0519;
+    --warn: #fbbf24;
+    --warn-soft: #451a03;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 768px) { body { padding-bottom: 32px; } }
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 14px;
+    height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; box-shadow: 0 2px 6px rgba(2,132,199,0.35);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .brand-sub { font-size: 10px; color: var(--text-muted); display: none; }
+  @media (min-width: 640px) { .brand-sub { display: block; } }
+
+  .pc-nav { display: none; align-items: center; gap: 4px; }
+  @media (min-width: 768px) { .pc-nav { display: flex; } }
+  .pc-nav button {
+    padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    color: var(--text-sub); transition: 0.15s;
+  }
+  .pc-nav button:hover { background: var(--surface-2); }
+  .pc-nav button.active { background: var(--primary-soft); color: var(--primary); }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+  }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* Main Container */
+  .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+  /* Mobile Bottom Nav */
+  .mob-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    min-height: 64px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  @media (min-width: 768px) { .mob-nav { display: none; } }
+  .mob-nav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 10px; font-weight: 700; color: var(--text-muted);
+  }
+  .mob-nav button .ico { font-size: 19px; line-height: 1; }
+  .mob-nav button.active { color: var(--primary); }
+
+  /* Common Components */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px;
+    box-shadow: 0 6px 20px rgba(2,132,199,0.28);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 18px; font-weight: 800; }
+  .hero p { margin: 3px 0 0; font-size: 12px; opacity: 0.9; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-box { background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 12px; }
+  .stat-lbl { font-size: 11px; opacity: 0.9; font-weight: 700; }
+  .stat-val { font-size: 22px; font-weight: 800; line-height: 1.25; }
+  .stat-sub { font-size: 10px; opacity: 0.85; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 800; transition: 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-full { width: 100%; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+  .action-tile {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 13px; box-shadow: var(--shadow); transition: 0.15s;
+  }
+  .action-tile:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .action-tile.featured { border: 2px solid var(--primary); background: var(--primary-soft); }
+  .tile-ico {
+    width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0; background: var(--surface-2);
+  }
+  .tile-title { font-size: 14px; font-weight: 800; color: var(--text); }
+  .tile-desc { font-size: 11px; color: var(--text-muted); }
+
+  .prog-bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+
+  .subtabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+  .subtab {
+    flex: 1; min-width: 90px; padding: 9px 10px; border-radius: 11px; font-size: 12px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-sub); text-align: center;
+  }
+  .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .badge-law { background: var(--warn-soft); color: var(--warn); }
+  .badge-ok { background: var(--success-soft); color: var(--success); }
+  .badge-ng { background: var(--danger-soft); color: var(--danger); }
+
+  /* Quiz Choices */
+  .choice-btn {
+    width: 100%; text-align: left; padding: 13px; border-radius: 12px;
+    border: 2px solid var(--border); background: var(--surface); color: var(--text);
+    display: flex; align-items: flex-start; gap: 10px; font-size: 14px; margin-bottom: 8px; transition: 0.12s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); }
+  .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+  .choice-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+  .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .choice-btn.dim { opacity: 0.55; }
+  .choice-num {
+    width: 24px; height: 24px; border-radius: 999px; background: var(--surface-2);
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* 4-Layer Explanation */
+  .exp-box { border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; font-size: 13px; }
+  .exp-1 { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+  .exp-2 { background: var(--surface-2); }
+  .exp-3 { background: var(--danger-soft); }
+  .exp-4 { background: var(--warn-soft); border: 1px solid var(--warn); }
+  .exp-lbl { font-size: 11px; font-weight: 800; margin-bottom: 3px; opacity: 0.85; }
+
+  /* SVG Wrapper */
+  .svg-wrap {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; margin: 10px 0; text-align: center; overflow-x: auto;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+  /* Red Sheet */
+  .red-mask {
+    display: inline-block; padding: 0 5px; border-radius: 4px; font-weight: 800;
+    color: #dc2626; background: #fee2e2; transition: 0.15s;
+  }
+  .red-sheet-on .red-mask { background: #dc2626; color: transparent; cursor: pointer; user-select: none; }
+  .red-sheet-on .red-mask.revealed { background: #fee2e2; color: #dc2626; }
+
+  /* Form Controls */
+  .input, .select, .textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px;
+  }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; background: var(--surface-2); border-radius: 10px; font-size: 12px; font-weight: 700;
+  }
+
+  /* Phonetic Grid */
+  .ph-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 640px) { .ph-grid { grid-template-columns: repeat(4, 1fr); } }
+  .ph-cell {
+    padding: 9px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .ph-cell.pace-active { border: 2px solid var(--primary); background: var(--primary-soft); }
+  .char-box-row { display: flex; gap: 4px; margin-top: 4px; }
+  .char-box {
+    width: 30px; height: 34px; text-align: center; font-family: monospace; font-size: 16px; font-weight: 800;
+    border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    text-transform: uppercase;
+  }
+
+  /* Flashcard */
+  .flashcard {
+    min-height: 190px; border-radius: 16px; border: 2px solid var(--primary);
+    background: var(--primary-soft); padding: 20px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; cursor: pointer; user-select: none;
+  }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 60;
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.3); display: none;
+  }
+  @media (min-width: 768px) { .toast { bottom: 24px; } }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 70; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    max-width: 380px; width: 100%; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .jump-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  @media (min-width: 640px) { .jump-grid { grid-template-columns: repeat(12, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-logo">✈</div>
+      <div>
+        <div class="brand-title">航空特 合格ナビ</div>
+        <div class="brand-sub">2026-2027法改正対応・全150問・計算ドリル・電気通信術</div>
+      </div>
+    </div>
+    <nav class="pc-nav">
+      <button data-nav="home" onclick="switchView('home')">ホーム</button>
+      <button data-nav="study" onclick="switchView('study')">演習・計算</button>
+      <button data-nav="exam" onclick="switchView('exam')">模擬試験</button>
+      <button data-nav="phonetic" onclick="switchView('phonetic')">電気通信術</button>
+      <button data-nav="tools" onclick="switchView('tools')">チート・設定</button>
+    </nav>
+    <div class="top-actions">
+      <button id="syncBadge" class="pill-btn" onclick="toolsTab='sync';switchView('tools')">☁️ 同期</button>
+      <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="ダークモード切替">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="appRoot"></div>
+</main>
+
+<nav class="mob-nav">
+  <button data-nav="home" onclick="switchView('home')"><span class="ico">🏠</span><span>ホーム</span></button>
+  <button data-nav="study" onclick="switchView('study')"><span class="ico">📝</span><span>演習・計算</span></button>
+  <button data-nav="exam" onclick="switchView('exam')"><span class="ico">⏱</span><span>模擬試験</span></button>
+  <button data-nav="phonetic" onclick="switchView('phonetic')"><span class="ico">🎙</span><span>通信術</span></button>
+  <button data-nav="tools" onclick="switchView('tools')"><span class="ico">📖</span><span>チート</span></button>
+</nav>
+
+<div id="toastEl" class="toast"></div>
+
+<div id="modalBg" class="modal-bg">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="margin:0 0 8px;font-size:16px;">確認</h3>
+    <p id="modalMsg" style="margin:0 0 16px;font-size:13px;color:var(--text-sub);"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-soft btn-sm" onclick="closeModal()">キャンセル</button>
+      <button id="modalOk" class="btn btn-danger btn-sm">実行</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   0. 個人用 Firebase 同期設定（GitHub Pages / Cloudflare Pages 単独配置用）
+   ============================================================================
+   ご自身の無料 Firebase プロジェクト（Sparkプラン）の firebaseConfig の値を
+   下の USER_FIREBASE_CONFIG に貼り付けて保存（index.html として配置）するだけで、
+   スマホ（Safariホーム画面）⇔ PC 間で学習履歴がリアルタイム自動同期されます。
+   ※空欄のままでも、Geminiプレビュー環境やオフラインでそのまま動作します。
+   ============================================================================ */
+const USER_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBKLGcSPUTwqk9na52qpQs9Bd7Yxy4S27o",
+  authDomain: "kokutoku-study.firebaseapp.com",
+  projectId: "kokutoku-study",
+  storageBucket: "kokutoku-study.firebasestorage.app",
+  messagingSenderId: "801854952316",
+  appId: "1:801854952316:web:abe341ba17c1b77af5caf9"
+};
+// 任意：初期状態で自動接続したい合言葉（4文字以上。空欄なら画面から入力）
+const DEFAULT_SYNC_KEY = "";
+
+/* ============================================================================
+   1. INLINE SVG DIAGRAM LIBRARY (12 SCHEMATICS)
+   ============================================================================ */
+const SVGS = {
+  svg_transistor: `<svg viewBox="0 0 360 130" width="360" height="130">
+    <rect width="360" height="130" fill="#f8fafc" rx="8"/>
+    <text x="90" y="18" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">NPN型（矢印が外向き）</text>
+    <circle cx="90" cy="70" r="34" fill="none" stroke="#334155" stroke-width="2"/>
+    <line x1="75" y1="50" x2="75" y2="90" stroke="#0f172a" stroke-width="3"/>
+    <line x1="40" y1="70" x2="75" y2="70" stroke="#0f172a" stroke-width="2"/>
+    <line x1="75" y1="60" x2="105" y2="42" stroke="#0f172a" stroke-width="2"/>
+    <line x1="105" y1="42" x2="105" y2="25" stroke="#0f172a" stroke-width="2"/>
+    <line x1="75" y1="80" x2="105" y2="98" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="103,97 92,96 97,87" fill="#e11d48"/>
+    <line x1="105" y1="98" x2="105" y2="115" stroke="#0f172a" stroke-width="2"/>
+    <text x="32" y="74" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+    <text x="112" y="34" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+    <text x="112" y="114" font-size="12" font-weight="bold" fill="#e11d48">E</text>
+
+    <text x="270" y="18" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">PNP型（矢印が内向き）</text>
+    <circle cx="270" cy="70" r="34" fill="none" stroke="#334155" stroke-width="2"/>
+    <line x1="255" y1="50" x2="255" y2="90" stroke="#0f172a" stroke-width="3"/>
+    <line x1="220" y1="70" x2="255" y2="70" stroke="#0f172a" stroke-width="2"/>
+    <line x1="255" y1="60" x2="285" y2="42" stroke="#0f172a" stroke-width="2"/>
+    <line x1="285" y1="42" x2="285" y2="25" stroke="#0f172a" stroke-width="2"/>
+    <line x1="255" y1="80" x2="285" y2="98" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="258,82 269,83 264,92" fill="#e11d48"/>
+    <line x1="285" y1="98" x2="285" y2="115" stroke="#0f172a" stroke-width="2"/>
+    <text x="212" y="74" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+    <text x="292" y="34" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+    <text x="292" y="114" font-size="12" font-weight="bold" fill="#e11d48">E</text>
+  </svg>`,
+
+  svg_fet: `<svg viewBox="0 0 320 120" width="320" height="120">
+    <rect width="320" height="120" fill="#f8fafc" rx="8"/>
+    <text x="160" y="18" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">電界効果トランジスタ（FET）の3電極</text>
+    <circle cx="160" cy="68" r="34" fill="none" stroke="#334155" stroke-width="2"/>
+    <line x1="148" y1="46" x2="148" y2="90" stroke="#0f172a" stroke-width="3"/>
+    <line x1="108" y1="68" x2="142" y2="68" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="145,68 136,63 136,73" fill="#0284c7"/>
+    <line x1="148" y1="54" x2="178" y2="54" stroke="#0f172a" stroke-width="2"/>
+    <line x1="178" y1="54" x2="178" y2="26" stroke="#0f172a" stroke-width="2"/>
+    <line x1="148" y1="82" x2="178" y2="82" stroke="#0f172a" stroke-width="2"/>
+    <line x1="178" y1="82" x2="178" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <text x="64" y="72" font-size="12" font-weight="bold" fill="#0284c7">G (ゲート)</text>
+    <text x="186" y="34" font-size="12" font-weight="bold" fill="#0f172a">D (ドレイン)</text>
+    <text x="186" y="108" font-size="12" font-weight="bold" fill="#0f172a">S (ソース)</text>
+  </svg>`,
+
+  svg_rectifier: `<svg viewBox="0 0 360 120" width="360" height="120">
+    <rect width="360" height="120" fill="#f8fafc" rx="8"/>
+    <text x="90" y="18" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">半波整流（ダイオード1個）</text>
+    <path d="M25,65 Q40,35 55,65 T85,65 T115,65" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3"/>
+    <path d="M25,65 Q40,35 55,65 L85,65 Q100,35 115,65 L145,65" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="90" y="100" font-size="10" fill="#475569" text-anchor="middle">プラス側だけ通す</text>
+
+    <text x="270" y="18" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">全波整流（ブリッジ4個）+平滑C</text>
+    <path d="M200,65 Q215,35 230,65 Q245,35 260,65 Q275,35 290,65 Q305,35 320,65" fill="none" stroke="#059669" stroke-width="2.5"/>
+    <path d="M200,45 L320,45" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4"/>
+    <text x="260" y="100" font-size="10" fill="#475569" text-anchor="middle">両波を整流しコンデンサで直流化</text>
+  </svg>`,
+
+  svg_superhet: `<svg viewBox="0 0 380 115" width="380" height="115">
+    <rect width="380" height="115" fill="#f8fafc" rx="8"/>
+    <g font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">
+      <rect x="8" y="20" width="52" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="34" y="41">高周波増幅</text>
+      <rect x="74" y="20" width="52" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+      <text x="100" y="41">周波数変換</text>
+      <rect x="140" y="20" width="58" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="169" y="41">中間周波増幅</text>
+      <rect x="212" y="20" width="44" height="34" rx="6" fill="#d1fae5" stroke="#059669"/>
+      <text x="234" y="41">検波</text>
+      <rect x="270" y="20" width="54" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="297" y="41">低周波増幅</text>
+      <rect x="336" y="20" width="36" height="34" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="354" y="41">SP</text>
+      <rect x="74" y="72" width="52" height="28" rx="6" fill="#ffe4e6" stroke="#e11d48"/>
+      <text x="100" y="90">局部発振</text>
+    </g>
+    <g stroke="#334155" stroke-width="1.8" fill="none">
+      <line x1="60" y1="37" x2="74" y2="37"/>
+      <line x1="126" y1="37" x2="140" y2="37"/>
+      <line x1="198" y1="37" x2="212" y2="37"/>
+      <line x1="256" y1="37" x2="270" y2="37"/>
+      <line x1="324" y1="37" x2="336" y2="37"/>
+      <line x1="100" y1="72" x2="100" y2="54"/>
+    </g>
+    <path d="M234,54 L234,92 L169,92 L169,54" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3"/>
+    <text x="202" y="105" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="middle">AGC（自動利得制御）</text>
+  </svg>`,
+
+  svg_am: `<svg viewBox="0 0 360 120" width="360" height="120">
+    <rect width="360" height="120" fill="#f8fafc" rx="8"/>
+    <line x1="20" y1="60" x2="340" y2="60" stroke="#94a3b8" stroke-width="1"/>
+    <path d="M25,45 Q75,15 125,45 T225,45 T325,45" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4"/>
+    <path d="M25,75 Q75,105 125,75 T225,75 T325,75" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4"/>
+    <path d="M25,60 L35,42 L45,80 L55,30 L65,92 L75,20 L85,98 L95,30 L105,88 L115,44 L125,74 L135,50 L145,68 L155,54 L165,66 L175,54 L185,68 L195,48 L205,76 L215,40 L225,82 L235,28 L245,94 L255,20 L265,98 L275,28 L285,88 L295,42 L305,76 L315,50 L325,68" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="75" y="14" font-size="11" font-weight="bold" fill="#e11d48" text-anchor="middle">Amax</text>
+    <text x="175" y="46" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">Amin</text>
+    <text x="180" y="114" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">m = (Amax - Amin) / (Amax + Amin) × 100%</text>
+  </svg>`,
+
+  svg_dipole: `<svg viewBox="0 0 340 120" width="340" height="120">
+    <rect width="340" height="120" fill="#f8fafc" rx="8"/>
+    <text x="85" y="18" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">半波長ダイポール (λ/2)</text>
+    <line x1="25" y1="60" x2="78" y2="60" stroke="#0f172a" stroke-width="4"/>
+    <line x1="92" y1="60" x2="145" y2="60" stroke="#0f172a" stroke-width="4"/>
+    <circle cx="85" cy="60" r="5" fill="#e11d48"/>
+    <text x="85" y="88" font-size="11" fill="#475569" text-anchor="middle">給電点インピーダンス ≒ 73Ω</text>
+
+    <text x="255" y="18" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">8の字指向性</text>
+    <ellipse cx="255" cy="46" rx="18" ry="20" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <ellipse cx="255" cy="86" rx="18" ry="20" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <line x1="215" y1="66" x2="295" y2="66" stroke="#0f172a" stroke-width="3"/>
+  </svg>`,
+
+  svg_horizon: `<svg viewBox="0 0 360 120" width="360" height="120">
+    <rect width="360" height="120" fill="#f8fafc" rx="8"/>
+    <path d="M20,105 Q180,55 340,105" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <line x1="55" y1="92" x2="55" y2="64" stroke="#0f172a" stroke-width="3"/>
+    <text x="42" y="80" font-size="11" font-weight="bold" fill="#0f172a">h1</text>
+    <text x="295" y="34" font-size="18">✈</text>
+    <line x1="305" y1="38" x2="305" y2="92" stroke="#94a3b8" stroke-dasharray="3"/>
+    <text x="318" y="68" font-size="11" font-weight="bold" fill="#0f172a">h2</text>
+    <line x1="55" y1="64" x2="298" y2="32" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="180" y="22" font-size="11" font-weight="bold" fill="#0284c7" text-anchor="middle">見通し距離 d ≒ 4.12 (√h1 + √h2) km</text>
+  </svg>`,
+
+  svg_ils: `<svg viewBox="0 0 360 120" width="360" height="120">
+    <rect width="360" height="120" fill="#f8fafc" rx="8"/>
+    <line x1="20" y1="95" x2="340" y2="95" stroke="#334155" stroke-width="3"/>
+    <line x1="260" y1="95" x2="40" y2="25" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5"/>
+    <text x="60" y="24" font-size="16">✈</text>
+    <text x="135" y="42" font-size="10" font-weight="bold" fill="#0284c7">グライドパス (UHF・約3°)</text>
+    <rect x="300" y="83" width="34" height="12" fill="#059669" rx="2"/>
+    <text x="317" y="78" font-size="9" font-weight="bold" fill="#059669" text-anchor="middle">ローカライザー(VHF)</text>
+    <circle cx="90" cy="95" r="5" fill="#2563eb"/>
+    <text x="90" y="112" font-size="9" fill="#2563eb" text-anchor="middle">OM(青)</text>
+    <circle cx="170" cy="95" r="5" fill="#d97706"/>
+    <text x="170" y="112" font-size="9" fill="#d97706" text-anchor="middle">MM(橙)</text>
+    <circle cx="220" cy="95" r="5" fill="#64748b"/>
+    <text x="220" y="112" font-size="9" fill="#475569" text-anchor="middle">IM(白) 75MHz</text>
+  </svg>`,
+
+  svg_xpdr: `<svg viewBox="0 0 340 105" width="340" height="105">
+    <rect width="340" height="105" fill="#1e293b" rx="10"/>
+    <text x="16" y="22" font-size="11" font-weight="bold" fill="#94a3b8">ATC TRANSPONDER</text>
+    <circle cx="52" cy="62" r="20" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="52" y1="62" x2="66" y2="50" stroke="#38bdf8" stroke-width="3"/>
+    <text x="22" y="96" font-size="9" fill="#cbd5e1">OFF STBY ON ALT</text>
+    <rect x="120" y="34" width="115" height="44" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="177" y="65" font-family="monospace" font-size="26" font-weight="bold" fill="#34d399" text-anchor="middle">7700</text>
+    <text x="177" y="94" font-size="9" fill="#94a3b8" text-anchor="middle">8進数(0〜7) 4096コード</text>
+    <rect x="255" y="40" width="66" height="32" rx="6" fill="#0284c7"/>
+    <text x="288" y="60" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">IDENT</text>
+  </svg>`,
+
+  svg_wxradar: `<svg viewBox="0 0 340 110" width="340" height="110">
+    <rect width="340" height="110" fill="#1e293b" rx="10"/>
+    <text x="16" y="20" font-size="11" font-weight="bold" fill="#94a3b8">AIRBORNE WEATHER RADAR</text>
+    <path d="M120,96 L65,36 A78,78 0 0,1 175,36 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="115" cy="54" r="10" fill="#ef4444" opacity="0.85"/>
+    <circle cx="132" cy="60" r="8" fill="#eab308" opacity="0.85"/>
+    <text x="252" y="42" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">MODE: OFF/STBY/WX/MAP</text>
+    <text x="252" y="64" font-size="11" font-weight="bold" fill="#fbbf24" text-anchor="middle">TILT: アンテナ上下角</text>
+    <text x="252" y="86" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">GAIN: 受信感度調整</text>
+  </svg>`,
+
+  svg_resistor: `<svg viewBox="0 0 340 105" width="340" height="105">
+    <rect width="340" height="105" fill="#f8fafc" rx="8"/>
+    <text x="85" y="18" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">直列：R = R1 + R2</text>
+    <line x1="20" y1="55" x2="45" y2="55" stroke="#0f172a" stroke-width="2"/>
+    <rect x="45" y="45" width="34" height="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="62" y="59" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
+    <line x1="79" y1="55" x2="95" y2="55" stroke="#0f172a" stroke-width="2"/>
+    <rect x="95" y="45" width="34" height="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="112" y="59" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
+    <line x1="129" y1="55" x2="152" y2="55" stroke="#0f172a" stroke-width="2"/>
+
+    <text x="255" y="18" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">並列：R = (R1×R2)/(R1+R2)</text>
+    <line x1="190" y1="58" x2="215" y2="58" stroke="#0f172a" stroke-width="2"/>
+    <line x1="215" y1="38" x2="215" y2="78" stroke="#0f172a" stroke-width="2"/>
+    <line x1="215" y1="38" x2="235" y2="38" stroke="#0f172a" stroke-width="2"/>
+    <rect x="235" y="29" width="36" height="18" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="253" y="42" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
+    <line x1="271" y1="38" x2="291" y2="38" stroke="#0f172a" stroke-width="2"/>
+    <line x1="215" y1="78" x2="235" y2="78" stroke="#0f172a" stroke-width="2"/>
+    <rect x="235" y="69" width="36" height="18" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="253" y="82" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
+    <line x1="271" y1="78" x2="291" y2="78" stroke="#0f172a" stroke-width="2"/>
+    <line x1="291" y1="38" x2="291" y2="78" stroke="#0f172a" stroke-width="2"/>
+    <line x1="291" y1="58" x2="318" y2="58" stroke="#0f172a" stroke-width="2"/>
+  </svg>`,
+
+  svg_battery: `<svg viewBox="0 0 340 100" width="340" height="100">
+    <rect width="340" height="100" fill="#f8fafc" rx="8"/>
+    <text x="85" y="20" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">直列接続（電圧が倍）</text>
+    <rect x="30" y="34" width="46" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="53" y="52" font-size="10" font-weight="bold" text-anchor="middle">12V</text>
+    <line x1="76" y1="48" x2="94" y2="48" stroke="#0f172a" stroke-width="2"/>
+    <rect x="94" y="34" width="46" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="117" y="52" font-size="10" font-weight="bold" text-anchor="middle">12V</text>
+    <text x="85" y="84" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">24V / 容量そのまま</text>
+
+    <text x="255" y="20" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">並列接続（容量が倍）</text>
+    <rect x="232" y="28" width="46" height="20" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="255" y="42" font-size="10" font-weight="bold" text-anchor="middle">12V</text>
+    <rect x="232" y="54" width="46" height="20" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="255" y="68" font-size="10" font-weight="bold" text-anchor="middle">12V</text>
+    <text x="255" y="90" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">12V / 容量2倍</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. CATEGORIES & 150 EXAM QUESTIONS (10 CATEGORIES × 15 QUESTIONS)
+   ============================================================================ */
+const CATEGORIES = [
+  { id: 'eng_basic', subj: 'eng', name: '電気基礎・半導体・測定' },
+  { id: 'eng_prop',  subj: 'eng', name: '電波の性質と伝搬' },
+  { id: 'eng_mod',   subj: 'eng', name: '変調・送受信機・VHF制御器' },
+  { id: 'eng_ant',   subj: 'eng', name: '空中線・給電線と整合' },
+  { id: 'eng_nav',   subj: 'eng', name: '航行援助施設・レーダー' },
+  { id: 'law_lic',   subj: 'law', name: '電波法・免許記録・操作範囲' },
+  { id: 'law_equip', subj: 'law', name: '無線設備・備付書類・検査' },
+  { id: 'law_ops',   subj: 'law', name: '無線局の運用・試験電波' },
+  { id: 'law_emg',   subj: 'law', name: '遭難・緊急・安全と優先順位' },
+  { id: 'law_sup',   subj: 'law', name: '特則・監督・報告と罰則' }
+];
+
+// [id, cat, q, [c0,c1,c2,c3], ans, concl, easy, others, tip, svgKey?]
+const RAW_Q = [
+  // ================= 1. eng_basic (15) =================
+  ['eb01','eng_basic','電圧12Vの電源に4Ωの抵抗を接続したとき、流れる電流と消費電力はいくらか。',['電流 3A、電力 36W','電流 3A、電力 48W','電流 4A、電力 48W','電流 0.33A、電力 4W'],0,
+   '電流は3A、消費電力は36Wです。','オームの法則で I＝V÷R＝12÷4＝3A。電力は P＝V×I＝12×3＝36W です。','48Wは掛け算のミス、0.33Aは割り算を逆にした値です。','I=V/R、P=V×I の2式だけで解ける！','svg_resistor'],
+  ['eb02','eng_basic','6Ωと3Ωの抵抗を並列に接続したときの合成抵抗はいくらか。',['1 Ω','2 Ω','4.5 Ω','9 Ω'],1,
+   '2 Ω です。','2つの並列抵抗は「積÷和」で暗算できます。(6×3)÷(6＋3)＝18÷9＝2Ω。並列にすると必ず元の最小抵抗より小さくなります。','9Ωは直列接続の値です。','並列2抵抗＝和分の積（積÷和）。','svg_resistor'],
+  ['eb03','eng_basic','12V・20Ahの蓄電池を2個「直列」に接続したときの端子電圧と容量はいくらか。',['12V・40Ah','24V・20Ah','24V・40Ah','12V・20Ah'],1,
+   '24V・20Ah です。','直列は電池を縦につなぐイメージで「電圧が足し算（12+12=24V）」、容量は変わりません。','12V・40Ahは並列接続のときの値です。','直列＝電圧アップ、並列＝容量アップ。','svg_battery'],
+  ['eb04','eng_basic','12V・20Ahの蓄電池を2個「並列」に接続したときの端子電圧と容量はいくらか。',['12V・40Ah','24V・20Ah','24V・40Ah','6V・40Ah'],0,
+   '12V・40Ah です。','並列は同じ電圧の電池を並べてスタミナを増やすイメージで、電圧は12Vのまま、容量が2倍の40Ahになります。','24V・20Ahは直列接続です。','並列＝電圧同じ・容量倍増！','svg_battery'],
+  ['eb05','eng_basic','図に示すNPN型トランジスタの記号において、矢印が付いている電極（外向き）の名称はどれか。',['ベース（B）','コレクタ（C）','エミッタ（E）','ゲート（G）'],2,
+   'エミッタ（E）です。','トランジスタの矢印は必ずエミッタ（E）に付き、電流の向きを表します。NPN型は外向き、PNP型は内向きです。','ゲートはFETの電極です。','矢印＝エミッタ。NPNは「抜ける(外)」、PNPは「入る(内)」。','svg_transistor'],
+  ['eb06','eng_basic','電界効果トランジスタ（FET）の3つの電極の正しい組み合わせはどれか。',['エミッタ・ベース・コレクタ','ゲート・ドレイン・ソース','アノード・カソード・グリッド','プラス・マイナス・アース'],1,
+   'ゲート（G）・ドレイン（D）・ソース（S）です。','FETは「ゲート（門）」にかける電圧で、「ソース（源）」から「ドレイン（排水口）」へ流れる電流を制御します。','E/B/Cはバイポーラトランジスタの電極です。','FET＝GDS（ゲート・ドレイン・ソース）。','svg_fet'],
+  ['eb07','eng_basic','交流を直流に変える整流回路において、一方向にのみ電流を流す働きをする半導体素子はどれか。',['ダイオード','コンデンサ','コイル','サーミスタ'],0,
+   'ダイオードです。','ダイオードは電気の「一方通行（逆止弁）」の役割を果たし、交流のプラス側だけを通したり全波整流したりします。','コンデンサは脈流を滑らかにする「平滑」の役割です。','整流＝ダイオード、平滑＝コンデンサ。','svg_rectifier'],
+  ['eb08','eng_basic','整流回路の出力側に接続し、脈流（波打つ直流）を滑らかな直流にする部品はどれか。',['平滑コンデンサ','水晶振動子','ヒューズ','バリスタ'],0,
+   '平滑コンデンサです。','コンデンサが電気を一時的に蓄えて谷間を埋めることで、波打つ電圧を平ら（平滑）にします。','水晶は発振、ヒューズは過電流保護です。','波を平らにする＝平滑コンデンサ。','svg_rectifier'],
+  ['eb09','eng_basic','回路計（テスター）を用いて回路の直流電圧を測定するときの正しい接続はどれか。',['回路を切断して直列に接続する','測定したい2点間に並列に接続する','電源を切って抵抗レンジで測る','最小レンジから測定を始める'],1,
+   '測定したい2点間に「並列」に接続し、未知の電圧は「最大レンジ」から測ります。','電圧計は両端の電位差を測るため並列につなぎます。電流計は直列につなぎます。','電源を切るのは抵抗測定のときです。','電圧計＝並列、電流計＝直列、未知電圧＝最大レンジから。'],
+  ['eb10','eng_basic','送信機の調整や試験の際、空中に電波を出さないようにアンテナの代わりに接続する装置は何か。',['擬似空中線（ダミーロード）','方向性結合器','周波数カウンタ','オシロスコープ'],0,
+   '擬似空中線（ダミーロード）です。','アンテナと同じ50Ωの抵抗で送信電力を熱に変えて吸収するため、混信を出さずに安全にテストできます。','周波数カウンタは周波数の測定器です。','試験時はアンテナを外してダミーロード。'],
+  ['eb11','eng_basic','送信機とアンテナの間に直列に接続し、進行波電力と反射波電力の両方を測定できる計器はどれか。',['通過形電力計（CM形電力計）','終端形電力計','検電器','比重計'],0,
+   '通過形電力計です。','電波を通過させながら進行波と反射波を測れるため、アンテナの整合状態（VSWR）のチェックにも使われます。','終端形はダミーロード内蔵で電波を吸収して測ります。','進行波＋反射波＝通過形電力計。'],
+  ['eb12','eng_basic','電力が2倍になったとき、および10倍になったときのデシベル（dB）の増加量の組み合わせはどれか。',['2倍＝+3dB、10倍＝+10dB','2倍＝+6dB、10倍＝+20dB','2倍＝+2dB、10倍＝+10dB','2倍＝+3dB、10倍＝+20dB'],0,
+   '2倍＝+3dB、10倍＝+10dB です。','電力比のdBは「2倍＝+3dB、4倍＝+6dB、10倍＝+10dB、100倍＝+20dB」が暗算の鉄板です。','+6dB/+20dBは電圧比の2倍/10倍です。','電力：2倍=+3dB、10倍=+10dB。'],
+  ['eb13','eng_basic','受信機の性能を示す「S/N比（SNR）」の説明として正しいものはどれか。',['信号電力と雑音電力の比であり、値が大きいほど受信品質が良い','送信電力と消費電力の比である','値が小さいほど音声がクリアになる','アンテナの長さと波長の比である'],0,
+   '信号(S)と雑音(N)の比で、大きいほどクリアに聞こえます。','ノイズ(N)に対して声(S)が大きいほど聞き取りやすいのは日常感覚と同じです。','小さいとノイズだらけになります。','S/N比＝声÷ノイズ（大きいほど良い）。'],
+  ['eb14','eng_basic','航空機で多用されるニッケル・カドミウム（ニッカド）蓄電池の特徴として正しいものはどれか。',['1セル約1.2V、アルカリ性電解液で低温・大電流放電に優れる','1セル約2.0V、希硫酸を用いる','過充電しても熱逸走は絶対に起きない','鉛蓄電池より低温に弱い'],0,
+   '1セル約1.2V・アルカリ電解液・低温＆大電流に強いです。','上空の極低温やエンジン始動の大電流に強いため航空機に向きますが、過充電時の「熱逸走（サーマルランナウェイ）」に注意が必要です。','2.0V・希硫酸は鉛蓄電池の特徴です。','ニッカド＝1.2V・アルカリ・熱逸走注意。'],
+  ['eb15','eng_basic','鉛蓄電池の充電末期に陰極から発生する、引火・爆発の危険があるガスは何か。',['水素ガス','二酸化炭素','窒素ガス','アルゴンガス'],0,
+   '水素ガスです。','水の電気分解により可燃性の水素ガスが出るため、充電室は火気厳禁・換気徹底が鉄則です。','窒素や二酸化炭素は燃えません。','鉛蓄電池の充電＝水素ガス（火気厳禁）。'],
+
+  // ================= 2. eng_prop (15) =================
+  ['ep01','eng_prop','自由空間における電波の伝搬速度（光速）はおよそいくらか。',['3×10^5 m/s','3×10^8 m/s','3×10^10 m/s','340 m/s'],1,
+   '約 3×10^8 m/s（秒速30万km）です。','1秒間に地球を7周半する速さです。340m/sは音の速さです。','3×10^5 m/sは秒速300kmで桁が違います。','電波の速さ＝3×10^8 m/s（30万km/s）。'],
+  ['ep02','eng_prop','周波数120MHzの電波の自由空間における波長はいくらか。',['0.4 m','2.5 m','3.6 m','25 m'],1,
+   '2.5 m です。','公式 λ(m)＝300÷f(MHz) に当てはめると、300÷120＝2.5m となります。','0.4mは逆数（120÷300）にしてしまったミスです。','λ＝300÷f(MHz) を絶対暗記！'],
+  ['ep03','eng_prop','周波数帯の区分において、VHF（超短波）とUHF（極超短波）の範囲の正しい組み合わせはどれか。',['VHF: 3〜30MHz、UHF: 30〜300MHz','VHF: 30〜300MHz、UHF: 300〜3,000MHz','VHF: 300〜3,000MHz、UHF: 3〜30GHz','VHF: 300kHz〜3MHz、UHF: 3〜30MHz'],1,
+   'VHF＝30〜300MHz、UHF＝300〜3,000MHz です。','HF(3-30MHz)→VHF(30-300MHz)→UHF(300-3000MHz)→SHF(3-30GHz)と10倍ずつ上がります。','3〜30MHzはHF（短波）です。','3の倍数で10倍刻み：VHFは30〜300MHz。'],
+  ['ep04','eng_prop','航空移動業務のVHF帯音声通信で使用される周波数帯はどれか。',['76〜95 MHz','108〜117.95 MHz','118〜137 MHz','1,030〜1,090 MHz'],2,
+   '118〜137 MHz です。','108〜117.95MHzはVOR/ILSローカライザー（航行援助）、すぐ上の118〜137MHzが音声通信です。','76〜95MHzはFMラジオです。','いいや(118)皆(137)で航空音声通信。'],
+  ['ep05','eng_prop','航空VHF帯の音声通信で標準的に用いられる偏波はどれか。',['水平偏波','垂直偏波','円偏波','楕円偏波'],1,
+   '垂直偏波です。','航空機の胴体上下に垂直なブレードアンテナを装着しやすいためです。一方、VORやILSは水平偏波を使います。','VOR/ILSと取り違える引っかけが定番です。','VHF音声＝垂直、VOR/ILS＝水平。'],
+  ['ep06','eng_prop','高さ100mの地上局と高度10,000mの航空機との間のVHF帯電波の見通し距離は約何kmか。',['約 200 km','約 350 km','約 453 km','約 600 km'],2,
+   '約 453 km です。','d ≒ 4.12×(√h1＋√h2) より、√100＝10、√10000＝100、4.12×110＝453.2km となります。','4.12を忘れると110kmになってしまいます。','d≒4.12(√h1+√h2)、√100=10・√10000=100。','svg_horizon'],
+  ['ep07','eng_prop','大気の屈折により、VHF電波の見通し距離は幾何学的な（光と同じ直線の）見通し距離に比べてどうなるか。',['少し長くなる（地球半径が約4/3倍とみなせる）','少し短くなる','全く同じである','半分になる'],0,
+   '少し長くなります。','上空ほど空気が薄く屈折率が下がるため、電波はわずかに下向き（地球の丸みに沿って）に曲がります。','短くなることはありません。','大気屈折→地球半径4/3倍→少し長くなる。','svg_horizon'],
+  ['ep08','eng_prop','VHF帯の電波が電離層に到達したとき、通常どのように振る舞うか。',['ほとんど反射されて地上に戻る','電離層を突き抜けて宇宙空間へ抜ける','完全に吸収されて消滅する','地表に沿って回り込む'],1,
+   '電離層を突き抜けます。','周波数が高いため通常の電離層では反射されず、見通し距離内での直接波通信に使われます。','電離層反射を利用するのはHF（短波）です。','VHFは電離層を突き抜ける！'],
+  ['ep09','eng_prop','HF（短波）帯の電波が洋上飛行中の航空機など遠距離まで届く主な理由はどれか。',['電離層（主にF層）と地表の間で反射を繰り返すから','地表波の減衰が極めて小さいから','対流圏ダクトのみで伝わるから','波長が非常に短いから'],0,
+   '電離層と地表で反射を繰り返すからです。','上空の電離層が鏡の役割をして遠くまで届きます。','地表波は中波・長波の特徴です。','短波(HF)＝電離層反射で遠距離通信。'],
+  ['ep10','eng_prop','電波が建物や山の裏側に回り込んで伝わる現象を何というか。',['反射','回折','屈折','偏波'],1,
+   '回折（かいせつ）です。','波長が長い（周波数が低い）電波ほど障害物の裏へ回り込みやすく、VHF/UHFは直進性が強く回り込みにくいです。','屈折は媒質の変化で曲がる現象です。','障害物の裏へ回り込む＝回折。'],
+  ['ep11','eng_prop','直接波と地面・建物からの反射波が重なり合い、受信電界強度が時間とともに変動する現象は何か。',['マルチパス・フェージング','ドップラー効果','スキップ現象','混変調'],0,
+   'マルチパス・フェージングです。','複数の経路（マルチパス）を通った波が位相によって強め合ったり打ち消し合ったりして音が揺れます。','ドップラー効果は周波数が変化する現象です。','多重経路の干渉で揺れる＝マルチパス・フェージング。'],
+  ['ep12','eng_prop','対流圏内に気温の逆転層などができたとき、VHF/UHF電波が閉じ込められて異常に遠距離まで届く現象は何か。',['ラジオダクト（ダクト伝搬）','スポラディックE層反射','デリンジャー現象','磁気嵐'],0,
+   'ラジオダクト（ダクト伝搬）です。','大気の層がパイプ（ダクト）のように電波を閉じ込めて運ぶため、見通し外まで届くことがあります。','デリンジャー現象は太陽フレアによる短波の途絶です。','大気のパイプ＝ラジオダクト。'],
+  ['ep13','eng_prop','機上気象レーダーが使用するSHF帯（マイクロ波）の電波が激しい雨の中を通過するときに顕著に起きる現象は何か。',['降雨減衰','電離層反射','地表波伝搬','低周波雑音'],0,
+   '降雨減衰（こううげんすい）です。','周波数が高いSHF帯は雨粒による吸収・散乱が大きく、強い雨雲の背後にある別の雨雲が見えにくくなることがあります。','電離層反射は起きません。','SHF帯は雨粒で減衰＝降雨減衰。'],
+  ['ep14','eng_prop','自由空間で送信点からの距離が2倍になると、電波の電力密度はどうなるか。',['1/2倍','1/4倍','1/8倍','変わらない'],1,
+   '1/4倍になります。','電波は球状に広がるため面積は距離の2乗に比例し、電力密度は距離の2乗に反比例します（電界強度は1/2倍）。','電界強度(1/2)と電力密度(1/4)の混同に注意。','電力密度は距離の2乗に反比例（2倍→1/4）。'],
+  ['ep15','eng_prop','送信機と受信機が相対的に近づくとき、受信周波数が実際より高く観測される現象は何か。',['ドップラー効果','フェージング','回折','スキップ'],0,
+   'ドップラー効果です。','救急車のサイレンと同じ原理で、ドップラーVORや気象レーダーの乱気流検知にも応用されます。','フェージングは強さの変動です。','近づくと高く聞こえる＝ドップラー効果。'],
+
+  // ================= 3. eng_mod (15) =================
+  ['em01','eng_mod','AM（振幅変調）で最大振幅Amax＝120、最小振幅Amin＝40のとき、変調度は何％か。',['33 %','50 %','67 %','80 %'],1,
+   '50 % です。','m＝(Amax−Amin)÷(Amax＋Amin)×100＝(120−40)÷(120＋40)×100＝80÷160×100＝50% です。','和と差を逆にしないよう注意しましょう。','変調度＝(差)÷(和)×100。','svg_am'],
+  ['em02','eng_mod','AM送信機で変調度が100％を超える「過変調」になると、どのような弊害が生じるか。',['復調音が歪み、占有周波数帯幅が広がって隣接チャネルに混信を与える','送信電力がゼロになる','通信距離が2倍になる','受信機の消費電力が減る'],0,
+   '音が歪み、帯域が広がって隣接チャネルへ混信を与えます。','波の谷がつぶれて平らになるため、不要な高調波が発生して隣のチャンネルに迷惑をかけます。','電力がゼロにはなりません。','過変調＝音割れ＋帯域拡大（混信）。','svg_am'],
+  ['em03','eng_mod','最高変調周波数3kHzの音声をAM（A3E）で送信するとき、必要な占有周波数帯幅はいくらか。',['3 kHz','6 kHz','9 kHz','12 kHz'],1,
+   '6 kHz です。','AM（両側波帯）は搬送波の上下にそれぞれ3kHzの側波帯ができるため、2×3kHz＝6kHz になります。','3kHzはSSB（J3E）の場合です。','A3E＝2×fm、J3E＝1×fm。','svg_am'],
+  ['em04','eng_mod','航空VHF音声通信でFMではなくAM（A3E）が採用されている主な理由はどれか。',['複数局が同時送信しても強い信号が弱い信号を完全に消さず、混信（ビート音等）に気づけるから','AMの方が音質が圧倒的に良いから','FMはVHF帯では使えないから','AMの方が電力効率が高いから'],0,
+   '同時送信時に混信に気づきやすい（捕獲効果がない）からです。','FMは強い電波が弱い電波を完全に飲み込む（捕獲効果）ため、緊急通報がかき消される危険があります。','FMはVHF帯でも広く使われています（FMラジオ等）。','航空安全のため、同時送信がわかるAMを採用。'],
+  ['em05','eng_mod','SSB（J3E）方式の特徴として、AM（A3E）方式と比較して「誤っている」ものはどれか。',['占有周波数帯幅が半分で済む','電力効率が高い','フェージングによる歪みが少ない','受信機の構成がAMより極めて簡単になる'],3,
+   '受信機の構成はAMより複雑になります。','搬送波を消して送るため、受信側で正確な搬送波を再生する回路が必要になるからです。','狭帯域・高効率・耐フェージング性はすべてSSBの長所です。','SSBは省エネ＆狭帯域だが、回路は複雑。'],
+  ['em06','eng_mod','図に示すスーパーヘテロダイン受信機の構成で、周波数変換回路の直後に置かれる回路はどれか。',['高周波増幅回路','中間周波増幅回路','低周波増幅回路','局部発振回路'],1,
+   '中間周波増幅回路です。','順序は「高周波増幅→周波数変換(＋局部発振)→中間周波増幅→検波→低周波増幅」です。','高周波増幅は周波数変換の「前」です。','語呂：高・変・中・検・低（こうへんちゅうけんてい）。','svg_superhet'],
+  ['em07','eng_mod','スーパーヘテロダイン受信機で、希望波の周波数fr＝120MHz、中間周波数fIF＝10MHz、局部発振周波数fL＝130MHzのとき、影像（イメージ）周波数はいくらか。',['110 MHz','125 MHz','140 MHz','150 MHz'],2,
+   '140 MHz です。','fL＝fr＋fIF（上側ヘテロダイン）の場合、影像周波数は fr＋2×fIF＝120＋20＝140MHz です。fL(130MHz)を挟んで反対側(+10MHz)に位置します。','110MHzはfr−fIFです。','影像周波数＝fr＋2×fIF（鏡の位置）。','svg_superhet'],
+  ['em08','eng_mod','受信機の「スケルチ回路（SQ）」の役割はどれか。',['無信号時の耳障りな雑音（ザーッという音）を抑圧する','受信電波の強弱にかかわらず音量を一定にする','周波数のズレを自動修正する','送信時の過変調を防ぐ'],0,
+   '無信号時の雑音を抑圧（ミュート）します。','誰も話していないときのノイズを消し、電波を受信したときだけスピーカーを鳴らします。','音量一定はAGC回路です。','スケルチ＝無信号時のザーッを消す。'],
+  ['em09','eng_mod','受信機の「AGC（自動利得制御）回路」の役割はどれか。',['入力電波の強弱にかかわらず受信出力をほぼ一定に保つ','無信号時の雑音を消す','電池の消耗を防ぐ','送信出力を2倍にする'],0,
+   '入力電波の強弱にかかわらず音量を一定に保ちます。','飛行機の距離が変わって電波の強さが変化しても、ヘッドホンの音量が急変しないように自動調整します。','無信号雑音消去はスケルチです。','AGC＝Auto Gain Control（音量自動一定）。','svg_superhet'],
+  ['em10','eng_mod','コックピットのVHF送受信機制御器にある「ACTIVE / STBY（アクティブ／スタンバイ）」切替スイッチの役割はどれか。',['現在使用中の周波数と、次に使う待機周波数をワンタッチで入れ替える','送信電力のHigh/Lowを切り替える','AMとFMを切り替える','マイクの電源を切る'],0,
+   '使用中(ACTIVE)と待機(STBY)の周波数を瞬時に入れ替えます。','あらかじめ次の管制周波数をSTBYにセットしておき、指示があった瞬間にボタン1つで切り替えられます。','AM/FM切替ではありません。','STBYに次の周波数を待機→ワンタッチ切替。'],
+  ['em11','eng_mod','VHF送受信機制御器のスケルチ（SQ）つまみを「テスト（強制解除）」側に回す目的は何か。',['極めて微弱な電波を聞き逃さないようにスケルチを解除して受信するため','送信出力を最大にするため','周波数をリセットするため','バッテリーを充電するため'],0,
+   '微弱な電波を受信するためスケルチを強制解除します。','スケルチが効きすぎていると遠くの弱い電波まで消えてしまうため、確認時に解除して聴きます。','送信出力とは無関係です。','SQ解除＝弱い電波を耳で直接聴く。'],
+  ['em12','eng_mod','航空VHF通信のチャネル間隔として、従来から使われている25kHzに加え、混雑緩和のため導入されている狭帯域間隔はいくらか。',['8.33 kHz','12.5 kHz','50 kHz','100 kHz'],0,
+   '8.33 kHz です。','25kHzをちょうど3分割（25÷3≒8.33kHz）することで、利用可能なチャンネル数を3倍に増やしています。','12.5kHzは主に陸上移動業務です。','25kHzの3分割＝8.33kHz。'],
+  ['em13','eng_mod','送信機の周波数を極めて安定させるために発振器に用いられる素子はどれか。',['水晶振動子','サーミスタ','フォトダイオード','バリスタ'],0,
+   '水晶振動子です。','クォーツ時計と同じ水晶の正確な振動を利用し、周波数のズレを防ぎます。','サーミスタは温度センサです。','周波数安定＝水晶振動子。'],
+  ['em14','eng_mod','1つの水晶発振器を基準にして、多数の安定したチャンネル周波数を自在に作り出す回路は何か。',['PLL（位相同期ループ）周波数シンセサイザ','検波回路','整流回路','スケルチ回路'],0,
+   'PLL周波数シンセサイザです。','現代の航空無線機で多数の周波数を正確に切り替える心臓部です。','整流回路は電源用です。','多チャンネル切替＝PLLシンセサイザ。'],
+  ['em15','eng_mod','航空機用マイクロホン（マイク）の正しい取扱方法として適切なものはどれか。',['口元に近づけて、はっきり一定の声量で話す（PTTスイッチを押してから一拍おいて話す）','口から50cm以上離して叫ぶ','PTTスイッチを押す前から話し始める','常にPTTスイッチを押しっぱなしにする'],0,
+   '口元に近づけ、PTTを押してから一拍おいて話します。','PTTを押した直後は送信機が立ち上がる途中なので頭切れしやすく、押しっぱなしは他局の通信を妨害（ホットマイク）します。','離して話すとコックピットのエンジン騒音を拾います。','PTT押す→一拍→口元ではっきり話す。'],
+
+  // ================= 4. eng_ant (15) =================
+  ['ea01','eng_ant','半波長ダイポールアンテナの全長と自由空間における入力インピーダンスの組み合わせはどれか。',['全長 λ/2、インピーダンス 約73Ω','全長 λ/4、インピーダンス 約36Ω','全長 λ、インピーダンス 約50Ω','全長 λ/2、インピーダンス 約300Ω'],0,
+   '全長 λ/2、インピーダンス 約73Ω です。','半波長ダイポールは73Ω、半分の長さの1/4波長接地アンテナはその半分の約36Ωとセットで覚えましょう。','λ/4・36Ωは1/4波長接地アンテナです。','ダイポール＝λ/2・73Ω。','svg_dipole'],
+  ['ea02','eng_ant','半波長ダイポールアンテナを水平に張ったとき、水平面内の指向性はどの形になるか。',['全方向（円形）','8の字形','単一方向（ハート形）','鋭い針状'],1,
+   '8の字形です。','棒に対して直角方向（正面・背面）に最も強く飛び、棒の先端方向には飛びません。垂直に立てれば水平面は無指向性（円形）になります。','円形になるのは垂直に立てた場合です。','水平ダイポール→水平面は「8の字」。','svg_dipole'],
+  ['ea03','eng_ant','1/4波長垂直接地アンテナを航空機に搭載するとき、大地の代わりとなるものは何か。',['航空機の金属製機体','同軸ケーブル','バッテリー','空気'],0,
+   '航空機の金属製機体です。','機体の金属面が電気的な鏡（アース・グランドプレーン）になり、アンテナの長さをλ/4に半減できます。','FRPや木製機の場合は金属板を設けます。','接地アンテナ＝機体をアースにしてλ/4。'],
+  ['ea04','eng_ant','周波数150MHzの電波用の1/4波長垂直接地アンテナの理論上の長さはいくらか。',['0.25 m','0.5 m','1.0 m','2.0 m'],1,
+   '0.5 m です。','まず波長λ＝300÷150＝2m。1/4波長なので 2÷4＝0.5m となります。','1.0mは半波長(λ/2)、2.0mは1波長(λ)です。','300÷f で波長を出してから÷4！'],
+  ['ea05','eng_ant','航空機のVHF通信用として広く使われる、高速飛行時の空気抵抗を抑えた板状のアンテナはどれか。',['ブレードアンテナ','八木アンテナ','パラボラアンテナ','ヘリカルアンテナ'],0,
+   'ブレードアンテナです。','飛行機の背びれ・腹びれのように付いているナイフの刃（ブレード）状のアンテナです。','パラボラは気象レーダー、八木は地上局用です。','空気抵抗が少ないヒレ＝ブレードアンテナ。'],
+  ['ea06','eng_ant','ADF（自動方向探知機）でループアンテナ単体だと生じる「180度の方向あいまいさ」を解消するために併用するアンテナはどれか。',['センスアンテナ','ブレードアンテナ','パラボラアンテナ','スロットアンテナ'],0,
+   'センスアンテナです。','ループアンテナは8の字指向性で前後2方向が区別できないため、無指向性のセンスアンテナを合成してハート形（単一指向性）にします。','ブレードはVHF通信用です。','180度あいまいさ解消＝センスアンテナ。'],
+  ['ea07','eng_ant','機上気象レーダーなどに用いられ、マイクロ波を鋭いビームにして高い利得を得られるアンテナはどれか。',['パラボラアンテナ（またはスロットアレイ）','半波長ダイポール','ループアンテナ','ホイップアンテナ'],0,
+   'パラボラアンテナ（近年は平面スロットアレイ）です。','反射鏡で電波を1点に集めるため、鋭い指向性と高い利得が得られます。','ホイップやダイポールはVHF帯向けです。','レーダーの鋭いビーム＝パラボラ／スロット。'],
+  ['ea08','eng_ant','同軸ケーブルの構造と特徴として正しいものはどれか。',['中心導体を外部導体で包んだシールド構造で、外部雑音を受けにくく不要放射も少ない','2本の線を平行に並べた構造でノイズに弱い','周波数が高くなるほど損失が減る','特性インピーダンスは通常300Ωである'],0,
+   'シールド構造でノイズに強く、不要放射も少ないです。','航空機内の複雑な配線環境に適しており、特性インピーダンスは通常50Ωです。','周波数が高くなるほど表皮効果等で減衰（損失）は増えます。','同軸＝50Ω・シールド構造・高周波ほど減衰増。'],
+  ['ea09','eng_ant','同軸ケーブルの減衰量（損失）と周波数の関係として正しいものはどれか。',['周波数が高くなるほど減衰量は大きくなる','周波数が高くなるほど減衰量は小さくなる','周波数に関係なく一定である','直流のとき最大になる'],0,
+   '周波数が高くなるほど減衰量は大きくなります。','高周波になるほど電流が導体の表面しか流れなくなる（表皮効果）ため、抵抗が増えて損失が大きくなります。','小さくなることはありません。','高周波ほど同軸ケーブルのロスは増える。'],
+  ['ea10','eng_ant','給電線とアンテナのインピーダンスが完全に整合しているとき、VSWR（電圧定在波比）の値はいくらか。',['0','1','2','無限大'],1,
+   '1 です。','VSWRは1が理想（反射波ゼロ・電力が100%アンテナへ伝わる）です。1より大きくなるほど反射が増えて効率が悪化します。','0にはなりません（最小値が1）。','完全整合＝VSWRは「1」。'],
+  ['ea11','eng_ant','特性インピーダンス50Ωの同軸ケーブルに、純抵抗150Ωの負荷を接続したときのVSWRはいくらか。',['0.33','1.5','3','5'],2,
+   '3 です。','純抵抗負荷の場合、VSWR＝大きい抵抗÷小さい抵抗＝150÷50＝3 となります。','0.33は逆数にしたミスです（VSWRは必ず1以上）。','VSWR＝大÷小（必ず1以上）。'],
+  ['ea12','eng_ant','給電線とアンテナの不整合（VSWRが大きい状態）が続いたときに起きる弊害として「誤っている」ものはどれか。',['送信電力が有効に放射されない','反射波により送信機の終段が過熱・破損する恐れがある','受信感度が低下する','通信距離が飛躍的に伸びる'],3,
+   '通信距離が伸びることは絶対にありません。','反射波が戻ってくるため、電波は飛ばず送信機を痛めます。','他の3つはすべて不整合の悪影響です。','高VSWR＝飛ばない・聞こえない・壊れる。'],
+  ['ea13','eng_ant','航空機の翼の後縁などに取り付けられ、飛行中に機体に帯電した静電気を空中に逃がして無線雑音を防ぐ部品は何か。',['スタティック・ディスチャージャ','ダミーロード','アッテネータ','アイソレータ'],0,
+   'スタティック・ディスチャージャ（静電気放電索）です。','細い針先から静電気をコロナ放電で少しずつ逃がし、バリバリという空電雑音を防ぎます。','アッテネータは減衰器です。','静電気(スタティック)を放電(ディスチャージ)。'],
+  ['ea14','eng_ant','八木・宇田アンテナの構成要素として、電波を反射して前方への指向性を強める素子の名称はどれか。',['反射器（リフレクタ）','導波器（ディレクタ）','放射器（ラジエータ）','整合器'],0,
+   '反射器です。','後ろに「反射器（長め）」、真ん中に「放射器（給電）」、前に「導波器（短め）」を並べて前方向へ鋭く飛ばします。','導波器は前方に置く素子です。','八木＝後ろ反射器・中放射器・前導波器。'],
+  ['ea15','eng_ant','同軸ケーブルを機内に配線する際の注意点として正しいものはどれか。',['規定の最小曲げ半径より急激に折り曲げない','直角に強く折り曲げて固定する','コネクタ部分は緩く締めておく','電源ケーブルと密着させて束ねる'],0,
+   '急激に折り曲げると特性インピーダンスが変化し、VSWRが悪化・破損するため厳禁です。','コネクタは確実に締め、ノイズ源となる電源線からは離します。','同軸は急曲げNG（インピーダンス変化）。'],
+
+  // ================= 5. eng_nav (15) =================
+  ['en01','eng_nav','VOR（超短波全方向式無線標識）の周波数帯と、航空機が知ることができる情報の組み合わせはどれか。',['108〜117.95MHz（VHF）・地上局に対する磁方位','960〜1,215MHz（UHF）・地上局からの斜距離','75MHz・滑走路までの距離','1,030MHz・気圧高度'],0,
+   '108〜117.95MHz（VHF）で、磁方位を知ることができます。','2つの信号の位相差からVOR局に対する自分の方位（磁方位）がわかります。','960〜1215MHzで斜距離を測るのはDMEです。','VOR＝VHF・方位、DME＝UHF・距離。'],
+  ['en02','eng_nav','DME（距離測定装置）が測定する距離の原理と種類として正しいものはどれか。',['質問パルスと応答パルスの往復時間から「斜距離（スラントレンジ）」を測定する','電波の位相差から水平距離を測定する','ドップラー効果から対地速度を測定する','気圧差から高度を測定する'],0,
+   'パルス往復時間から「斜距離」を測定します。','航空機と地上局を結ぶ直線距離なので、DME局の真上を飛ぶと距離は0ではなく高度分が表示されます。','位相差はVORの原理です。','DME＝UHF・往復時間・斜距離。'],
+  ['en03','eng_nav','ILS（計器着陸装置）を構成する3つの地上設備と役割の正しい組み合わせはどれか。',['ローカライザー（左右・VHF）、グライドパス（上下・UHF）、マーカービーコン（距離・75MHz）','VOR、DME、NDB','一次レーダー、二次レーダー、トランスポンダ','ローカライザー（上下）、グライドパス（左右）、マーカー'],0,
+   'ローカライザー（左右・VHF）、グライドパス（上下・UHF）、マーカー（75MHz）です。','滑走路の中心線（左右）と約3度の進入角（上下）、特定距離の3つで着陸を誘導します。','左右と上下を逆にする引っかけに注意！','ILS＝左右(ﾛｰｶﾗｲｻﾞｰVHF)・上下(ｸﾞﾗｲﾄﾞﾊﾟｽUHF)・75MHz。','svg_ils'],
+  ['en04','eng_nav','ILSの3つのマーカービーコン（アウター・ミドル・インナー）に共通する周波数はいくらか。',['75 MHz','108 MHz','121.5 MHz','406 MHz'],0,
+   '75 MHz です。','3つとも75MHzを使い、変調音と機内ランプの色（アウター青・ミドル橙・インナー白）で区別します。','121.5/406MHzはELTです。','ILSマーカー＝すべて75MHz！','svg_ils'],
+  ['en05','eng_nav','一次監視レーダー（PSR）と二次監視レーダー（SSR）の違いとして正しいものはどれか。',['PSRは機体からの反射波を利用し、SSRは機上トランスポンダからの応答電波を利用する','PSRはトランスポンダが必要で、SSRは不要である','SSRは反射波のみを利用する','PSRは気圧高度を直接読み取れる'],0,
+   'PSR＝反射波、SSR＝トランスポンダ応答です。','SSRは航空機側が応答電波を出すため、少ない電力で遠距離まで届き、便名や高度もわかります。','逆の説明に注意しましょう。','一次(PSR)＝反射、二次(SSR)＝応答(トランスポンダ)。'],
+  ['en06','eng_nav','二次監視レーダー（SSR／ATCトランスポンダ）の地上質問周波数と機上応答周波数の組み合わせはどれか。',['質問 1,030 MHz、応答 1,090 MHz','質問 1,090 MHz、応答 1,030 MHz','質問 121.5 MHz、応答 243 MHz','質問 406 MHz、応答 121.5 MHz'],0,
+   '質問 1,030 MHz、応答 1,090 MHz です。','地上から1030MHzで質問し、航空機が1090MHzで応答します。','逆の選択肢（1090/1030）が超定番の引っかけ！','地上は低い(1030)、飛行機は高い(1090)。'],
+  ['en07','eng_nav','一次レーダーで電波を発射してから目標の反射波が戻るまで100マイクロ秒（μs）かかった。目標までの距離はいくらか。',['15 km','30 km','60 km','150 km'],0,
+   '15 km です。','レーダー距離の暗算公式 R(m)＝往復時間(μs)×150 より、100×150＝15,000m＝15km です。','往復なので300ではなく半分の150を掛けます。','距離(m)＝往復時間(μs)×150。'],
+  ['en08','eng_nav','パルスレーダーの「最小探知距離」と「距離分解能」を良く（短く・細かく）するための条件はどれか。',['パルス幅 τ を狭く（短く）する','パルス幅 τ を広く（長く）する','アンテナのビーム幅を広くする','送信電力をゼロにする'],0,
+   'パルス幅 τ を狭く（短く）します。','パルスが短いほど送信終了から受信開始までが早くなり、近くにある2つの目標も分離して見えます。','ビーム幅を狭くすると「方位分解能」が良くなります。','距離分解能＝パルス幅を狭く、方位分解能＝ビーム幅を狭く。'],
+  ['en09','eng_nav','図に示すATCトランスポンダ制御器において、気圧高度情報を自動応答させるモード（モードC）のスイッチ位置はどれか。',['STBY','ON','ALT','OFF'],2,
+   'ALT（アルティチュード：高度）です。','ONはモードA（識別コードのみ）、ALTはモードA＋モードC（気圧高度応答）になります。','STBYは待機状態で応答しません。','ON＝識別(A)、ALT＝高度追加(C)。','svg_xpdr'],
+  ['en10','eng_nav','ATCトランスポンダ制御器の「IDENT（アイデント）」ボタンを押す目的は何か。',['管制官のレーダー画面上で自機の目標を強調表示（光らせる）して識別を容易にする','緊急コード7700を自動送信する','電源を切る','高度計をリセットする'],0,
+   '管制レーダー画面上で自機を強調表示させます。','管制官から「Squawk Ident」と指示されたときだけ押します。','緊急コードは手動で7700等に合わせます。','IDENT＝管制画面で自機をピカッと光らせる。','svg_xpdr'],
+  ['en11','eng_nav','ATCトランスポンダの緊急コード（スコーク）の正しい組み合わせはどれか。',['7500＝ハイジャック、7600＝無線故障、7700＝緊急事態','7500＝緊急事態、7600＝ハイジャック、7700＝無線故障','7500＝無線故障、7600＝緊急事態、7700＝ハイジャック','7000＝緊急事態、7500＝無線故障、7700＝ハイジャック'],0,
+   '7500＝ハイジャック、7600＝無線故障、7700＝緊急事態 です。','8進数（0〜7）4桁で4,096通りのコードを設定できます。','順番を必ず正確に覚えましょう。','75なごやかハイジャック、76なろう無線故障、77ラッキー助けて。','svg_xpdr'],
+  ['en12','eng_nav','図に示す機上気象レーダー制御器の「TILT（チルト）」つまみの役割はどれか。',['アンテナのビームの上下角度（仰角・俯角）を調整する','送信周波数を変える','画面の明るさだけを変える','受信感度をゼロにする'],0,
+   'アンテナの上下角度（チルト角）を調整します。','上向きにすれば積乱雲の頂上付近、下向きにすれば地上の地形（MAPモード）を走査できます。','受信感度の調整はGAINつまみです。','TILT＝上下角、GAIN＝受信感度。','svg_wxradar'],
+  ['en13','eng_nav','機上気象レーダーの地上点検・取扱上の注意点として正しいものはどれか。',['強力なマイクロ波が人体や燃料給油作業に危険なため、駐機場や人・給油車の前で送信しない','晴天乱気流も鮮明に映る','レドームは金属板で厚く覆う','電源を入れっぱなしで整備する'],0,
+   '強力なマイクロ波は人体（特に目）や給油時の引火に危険なため、地上での送信は厳禁です。','晴天乱気流（雨粒がない）は映りません。レドームは電波を通すFRP製です。','地上送信NG（人体・給油危険）・晴天乱気流は映らない。','svg_wxradar'],
+  ['en14','eng_nav','GPS（GNSS）で航空機の3次元位置（緯度・経度・高度）を正確に測位するために最低限必要な衛星の数はいくつか。',['2個','3個','4個','6個'],2,
+   '4個です。','緯度・経度・高度の3つの未知数に加えて、受信機側の時計の誤差を補正するためにもう1個必要です。','3個だと時計誤差が補正できず2次元測位にしかなりません。','3次元＋時計補正＝最低4個！'],
+  ['en15','eng_nav','航空機同士の空中衝突を防止するため、相手のトランスポンダ信号を受信して回避指示を出す機上装置は何か。',['ACAS（TCAS）','ELT','ADF','NDB'],0,
+   'ACAS（TCAS：航空機衝突防止装置）です。','接近する他機のトランスポンダと交信し、「Climb（上昇）」「Descend（降下）」などの回避指示を出します。','ELTは救命無線機、ADFは方向探知機です。','空中衝突防止＝ACAS（TCAS）。'],
+
+  // ================= 6. law_lic (15) =================
+  ['ll01','law_lic','電波法第1条に定める「電波法の目的」として正しいものはどれか。',['電波の公平かつ能率的な利用を確保することによって、公共の福祉を増進すること','無線機器メーカーの利益を最大化すること','すべての無線通信を無料にすること','航空機の運航ダイヤを管理すること'],0,
+   '電波の公平かつ能率的な利用を確保し、公共の福祉を増進することです。','電波法の第1条は頻出の穴埋め問題として出題されます。','「公平かつ能率的」「公共の福祉」がキーワードです。','電波法1条＝公平かつ能率的＋公共の福祉。'],
+  ['ll02','law_lic','【2025年10月法改正】令和7年改正電波法により、従来の紙の「無線局免許状」に代わって総務大臣が作成することとされたものは何か。',['免許記録（電磁的記録）','無線局手帳','電波利用カード','仮免許証'],0,
+   '「免許記録（電磁的記録）」です。','2025年10月1日施行の改正電波法（令和7年法律第27号）により、紙の免許状が廃止され、電子的な「免許記録」へ移行しました。','紙の免許状は原則廃止されました。','2025年10月改正：紙の免許状廃止 → 電子「免許記録」！'],
+  ['ll03','law_lic','【2025年10月法改正】免許人が紙の書面で免許内容を証明する必要がある場合、総務大臣に請求して交付を受けられる書面は何か。',['免許事項証明書','無線局免許状原本','予備免許通知書','検定合格証'],0,
+   '「免許事項証明書」です。','電子化された「免許記録」の代わりに、必要に応じて総務大臣へ請求して交付を受けられる公式の書面です。','「無線局免許状」は廃止されました。','紙の証明が必要なとき＝「免許事項証明書」。'],
+  ['ll04','law_lic','【2025年10月法改正】総務大臣は、免許記録を作成したとき、免許人に対して何を行わなければならないか。',['免許記録を作成した旨を通知し、免許の有効期間中いつでも閲覧できるようにする','必ず紙の免許状を郵送する','新聞に公告するだけ','何の通知もしない'],0,
+   '作成した旨を通知し、有効期間中は閲覧できるようにします。','オンライン等でいつでも免許記録を確認できる仕組みになっています。','紙の郵送義務はなくなりました。','免許記録＝作成通知＋有効期間中の閲覧提供。'],
+  ['ll05','law_lic','無線局の免許の有効期間として、一般の航空局と「義務航空機局」の正しい組み合わせはどれか。',['航空局：5年以内、義務航空機局：無期限','航空局：3年以内、義務航空機局：5年以内','両方とも5年以内','両方とも無期限'],0,
+   '航空局は5年以内、義務航空機局は「無期限」です。','義務航空機局は航空法で設置が義務付けられているため、再免許の手間を省き無期限とされています。','両方5年とする引っかけが定番です。','原則5年、義務航空機局は「無期限」！'],
+  ['ll06','law_lic','免許の有効期間が満了する無線局（義務航空機局を除く）の再免許申請期間はいつか。',['満了前1ヶ月以上3ヶ月以内','満了前3ヶ月以上6ヶ月以内','満了前6ヶ月以上1年以内','満了後1ヶ月以内'],1,
+   '満了前3ヶ月以上6ヶ月以内です。','期限切れの6ヶ月前から3ヶ月前までの間に申請します。','1ヶ月前では遅すぎます。','再免許＝満了前「3〜6ヶ月」。'],
+  ['ll07','law_lic','航空特殊無線技士の操作範囲（電波法施行令第3条）として、正しいものはどれか。',['国内通信の航空機局（航空運送事業用を除く）で、空中線電力50W以下・25,010kHz以上の無線電話の外部転換装置の操作','国際線の大型旅客機の短波無線電話の操作','管制塔（航空局）の100W送信機の操作','モールス符号による無線電信の操作'],0,
+   '国内通信・航空運送事業用を除く・50W以下・25,010kHz以上・無線電話・外部転換装置です。','これらすべての条件を満たす範囲に限定されます。航空運送事業用（エアライン旅客機）や国際通信、短波（25,010kHz未満）は操作できません。','航空特はモールス電信や国際線は不可です。','国内・非運送事業・50W以下・25,010kHz以上・外部転換。'],
+  ['ll08','law_lic','航空特殊無線技士が、航空機に施設するレーダーやATCトランスポンダについて行うことができる操作はどれか。',['外部の転換装置で電波の質に影響を及ぼさないものの技術操作','内部の回路調整や部品交換','送信周波数の変更工事','一切操作できない'],0,
+   '電波の質に影響を及ぼさない外部の転換装置（スイッチ・つまみ類）の技術操作です。','コックピットで電源・モード・コード等を切り替える操作は可能ですが、内部調整はできません。','内部調整は上位資格が必要です。','レーダー・トランスポンダも「外部の転換装置」ならOK。'],
+  ['ll09','law_lic','無線従事者免許証を紛失して再交付を受けた後、紛失していた旧免許証を発見したときは、何日以内に総務大臣に返納しなければならないか。',['5日以内','10日以内','1ヶ月以内','返納不要'],1,
+   '10日以内に返納しなければなりません。','二重所持を防ぐための厳格なルールです。','1ヶ月以内と混同しないようにしましょう。','従事者免許証の返納＝「10日以内」。'],
+  ['ll10','law_lic','無線従事者が電波法に違反した場合、総務大臣が命ずることができる業務従事の停止期間は最長どれくらいか。',['1ヶ月以内','3ヶ月以内','6ヶ月以内','1年以内'],1,
+   '3ヶ月以内です。','違反時は「免許の取消し」または「3ヶ月以内の従事停止」の処分を受けることがあります。','6ヶ月や1年ではありません。','従事停止＝最長「3ヶ月以内」。'],
+  ['ll11','law_lic','電波法違反で罰金以上の刑に処せられ、その執行が終わってから何年を経過していない者は、無線従事者の免許を与えられないことがあるか。',['1年','2年','3年','5年'],1,
+   '2年です。','罰金以上の刑の執行終了または免許取消しの日から2年間が欠格期間です。','5年ではありません。','欠格期間＝「2年」。'],
+  ['ll12','law_lic','無線従事者免許証の携帯・備付けに関する規定として正しいものはどれか。',['無線設備の操作を行うときは、免許証を携帯していなければならない','自宅に保管しておけばよい','コピーをスマホで撮っておけば原本は不要','航空機局では携帯義務が免除される'],0,
+   '操作を行うときは免許証（原本）を携帯する義務があります。','検査時などに提示できるように携帯します。','コピーだけでは不可です。','無線従事者免許証＝操作時は原本携帯！'],
+  ['ll13','law_lic','電波の型式「A3E」「J3E」「F3E」「P0N」のうち、航空VHF音声通信で使われるものはどれか。',['A3E','J3E','F3E','P0N'],0,
+   'A3E（AM両側波帯・電話）です。','J3E＝SSB電話、F3E＝FM電話、P0N＝パルスレーダーです。','4つの記号はセットで覚えましょう。','A3E＝AM電話、P0N＝レーダー。'],
+  ['ll14','law_lic','電波法上の「無線局」の定義として正しいものはどれか。',['無線設備及び無線設備の操作を行う者の総体（受信のみを目的とするものを除く）','送信機単体のこと','アンテナと建物のこと','受信機のみを設置した施設も含む'],0,
+   '「無線設備＋操作を行う者の総体」で、受信のみを目的とするものは除きます。','ラジオやテレビの受信機だけでは無線局になりません。','「操作を行う者」が含まれる点と「受信のみ除く」が頻出です。','無線局＝設備＋人（受信のみ除く）。'],
+  ['ll15','law_lic','無線局の予備免許を受けた者が、工事落成後に本免許を受けるために受けなければならない検査は何か。',['落成後の検査','定期検査','臨時検査','変更検査'],0,
+   '落成後の検査です。','予備免許→工事落成→落成後の検査合格→本免許（免許記録作成）の流れです。','定期検査は開局後に行う検査です。','予備免許の次は「落成後の検査」。'],
+
+  // ================= 7. law_equip (15) =================
+  ['le01','law_equip','【2025年10月法改正】航空機局に備え付けなければならない「免許記録」の備付け方法として、総務省令で認められている4つの方法に含まれないものはどれか。',['電子的な免許記録を画面で閲覧できる状態にすること','免許記録の電磁的記録の写し（PDF等）を備えること','免許記録を印刷した書面または免許事項証明書を備えること','免許番号を口頭で暗記しているだけ'],3,
+   '口頭で暗記しているだけでは備付けになりません。','2025年10月改正により、①閲覧できる措置、②電子コピー、③印刷物、④免許事項証明書の4つのいずれかで備付け義務を満たせます。','ペーパーレス化しつつ、紙の印刷や証明書も認められています。','免許記録の備付＝閲覧・電子写し・印刷・事項証明書の4択！'],
+  ['le02','law_equip','【2025年10月法改正】航空機局に備え付けなければならない時計および業務日誌について、正しいものはどれか。',['正確な時計と無線業務日誌は引き続き備付けが必要である','2025年改正で無線業務日誌も廃止された','時計は不要になった','スマホの時計があれば日誌は不要'],0,
+   '正確な時計と無線業務日誌は引き続き備付けが必要です。','廃止されたのは紙の「免許状」であり、無線業務日誌や正確な時計（電波法第60条）はそのまま残っています。','「日誌も廃止」という引っかけに注意！','免許状は廃止されたが、業務日誌と時計は存続！'],
+  ['le03','law_equip','使用を終わった「無線業務日誌」は、使用終了の日から何年間保存しなければならないか。',['1年間','2年間','3年間','5年間'],1,
+   '2年間保存しなければなりません。','書き終わった日誌は2年間の保存義務があります。','5年間ではありません。','無線業務日誌の保存＝「2年間」。'],
+  ['le04','law_equip','無線局に備え付ける時計は、毎日1回以上何に照合しておかなければならないか。',['中央標準時または協定世界時（UTC）','空港の案内板','出発地の日の出時刻','機長の腕時計のみ'],0,
+   '中央標準時または協定世界時（UTC）に毎日1回以上照合します。','航空無線は世界共通のUTCがよく使われます。','毎日1回以上の照合が原則です。','時計＝毎日1回以上、標準時またはUTCに照合。'],
+  ['le05','law_equip','電波法第28条に定める送信設備の「電波の質」を構成する3要素はどれか。',['周波数の偏差・幅、高調波の強度等','空中線電力、変調度、アンテナ利得','電源電圧、機体重量、温度','通信速度、音質、雑音'],0,
+   '周波数の偏差、周波数の幅、高調波の強度等です。','これらが総務省令の基準に適合しないと、電波発射の停止命令の対象になります。','空中線電力は別条文です。','電波の質＝偏差・幅・高調波！'],
+  ['le06','law_equip','航空機局のVHF無線電話における「空中線電力の許容偏差」は、上限・下限いくらか。',['上限 ＋20％、下限 −50％','上限 ＋10％、下限 −10％','上限 ＋50％、下限 −20％','上限なし、下限 −50％'],0,
+   '上限＋20％、下限−50％です。','強すぎると混信の原因になるため上限は厳しく(+20%)、弱くてもある程度は許容(-50%)されます。','上下対称ではありません。','空中線電力の許容偏差＝上+20%、下-50%。'],
+  ['le07','law_equip','受信設備が副次的に発する電波（局部発振器などからの漏えい電波）に関する規定として正しいものはどれか。',['他の無線設備の機能に支障を与えない限度を超えないこと','一切発してはならない','送信電力の1/10以下であればよい','航空機局は規制対象外'],0,
+   '他の無線設備の機能に支障を与えない限度を超えないことです。','完全にゼロにはできないため、他局を妨害しない基準以下に抑える決まりです。','「一切発してはならない」は誤りです。','副次発射＝他に支障を与えない限度以下。'],
+  ['le08','law_equip','義務航空機局に備えるELT（航空機用救命無線機）の条件として正しいものはどれか。',['墜落時の衝撃で自動的に作動し、手動でも作動でき、防水・耐衝撃構造であること','手動スイッチのみで動作すること','121.5MHzのみを発射すること','機内電源が切れると動作しないこと'],0,
+   '自動・手動の両方で作動でき、独立電池・防水・耐衝撃構造である必要があります。','周波数は衛星用406MHzとホーミング用121.5MHzを発射します。','機体電源が断たれても単独で動作します。','ELT＝自動＆手動・独立電池・406+121.5MHz。'],
+  ['le09','law_equip','無線設備の設置場所を変更したり、無線設備の変更工事をしようとするときは、原則としてどうしなければならないか。',['あらかじめ総務大臣の許可を受け、工事後に変更検査を受ける','工事が終わってから事後報告する','次の定期検査まで待つ','手続不要'],0,
+   'あらかじめ総務大臣の許可を受け、工事後に変更検査を受けます。','軽微な事項（届出で済むもの）を除き、事前許可＋変更検査が原則です。','事後報告だけでは違反です。','変更工事＝事前許可＋変更検査。'],
+  ['le10','law_equip','航空機局の定期検査は、原則としてどのくらいの期間ごとに行われるか。',['6ヶ月ごと','1年ごと','2年ごと','5年ごと'],1,
+   '1年ごとです。','人命に関わる航空機局は毎年（1年ごと）の定期検査が義務付けられています。','5年ごとではありません。','航空機局の定期検査＝「1年ごと」。'],
+  ['le11','law_equip','登録点検事業者による点検を受け、その結果を総務大臣に提出した場合、国の定期検査はどうなるか。',['定期検査の一部が省略される','定期検査が永久に免除される','検査が2倍厳しくなる','何の効果もない'],0,
+   '定期検査の一部が省略されます。','あらかじめ民間の登録点検事業者に点検してもらうことでスムーズに受検できます。','完全免除ではありません。','登録点検事業者→定期検査の一部省略。'],
+  ['le12','law_equip','高圧電気（直流750V超または交流300V超）を使用する無線設備に講じなければならない安全施設は何か。',['絶縁しゃへい体で覆うなど、取扱者以外は容易に触れられないようにする','赤いテープを貼るだけ','誰でも触れるように開放する','規定はない'],0,
+   '絶縁しゃへい体やインターロック等で容易に触れられないように保護します。','感電事故防止のための安全施設規定です。','直流750V超・交流300V超が高圧の基準です。','高圧電気＝容易に触れられない保護措置。'],
+  ['le13','law_equip','無線局の検査の結果について総務大臣から指示を受けたとき、免許人はどうしなければならないか。',['速やかに措置を講じ、その結果を総務大臣に報告する','次の検査まで放置してよい','自分で判断して無視してよい','免許を返納する'],0,
+   '速やかに改善措置を講じて、その結果を総務大臣に報告します。','指摘事項を放置したまま運用してはいけません。','報告までがセットです。','検査後の指示＝措置→報告。'],
+  ['le14','law_equip','無線局の免許人が氏名や住所を変更したときの手続として正しいものはどれか。',['遅滞なく総務大臣に届け出る','あらかじめ総務大臣の許可を受ける','変更検査を受ける','手続不要'],0,
+   '遅滞なく総務大臣に届け出ます。','氏名・名称・住所の変更は「事前の許可」ではなく「遅滞なく届出」です。','変更工事（許可）と区別しましょう。','氏名・住所変更＝遅滞なく届出。'],
+  ['le15','law_equip','無線業務日誌に毎日記載しなければならない事項に含まれないものはどれか。',['無線従事者の氏名・資格・服務方法','通信の開始・終了時刻と相手局の識別信号','遭難・緊急・安全通信や機器の故障に関する事項','乗客の氏名と手荷物の重量'],3,
+   '乗客の氏名や手荷物重量は無線業務に関係ないため不要です。','無線に関する重要事実（従事者・通信・非常事態・故障・検査等）を記録します。','常識で確実に得点できる問題です。','日誌＝無線業務の重要記録。'],
+
+  // ================= 8. law_ops (15) =================
+  ['lo01','law_ops','電波法第52条「目的外使用の禁止」の例外として認められる6つの通信に含まれないものはどれか。',['遭難通信・緊急通信・安全通信','非常通信','放送の受信','家族への私用連絡や宣伝広告'],3,
+   '私用連絡や宣伝広告は目的外通信として厳禁です。','例外は①遭難②緊急③安全④非常⑤放送の受信⑥その他総務省令で定める通信、の6つです。','公益上やむを得ない通信のみ例外です。','目的外例外＝遭難・緊急・安全・非常・放送受信・省令。'],
+  ['lo02','law_ops','電波法第59条「秘密の保護」に関する記述として正しいものはどれか。',['何人も特定の相手方に対して行われる無線通信を傍受してその存在・内容を漏らし、又は窃用してはならない','無線従事者でなければ内容をSNSに投稿してよい','航空無線は誰でもSNSで実況中継してよい','受信（傍受）しただけで直ちに犯罪になる'],0,
+   '何人も（一般人含む）存在・内容を漏らしたり窃用（悪用）してはいけません。','聞くこと（傍受）自体は罪になりませんが、漏洩・窃用は犯罪で、無線従事者はさらに重い罰則を受けます。','SNS投稿は「漏らす」にあたり違反です。','秘密の保護＝何人も漏らすな・悪用するな！'],
+  ['lo03','law_ops','無線通信の原則として「誤っている」ものはどれか。',['必要のない無線通信を行ってはならない','使用する用語はできる限り簡潔でなければならない','自局の識別信号を付して出所を明らかにする','確実に届けるため常に最大電力で送信する'],3,
+   '「最大電力」ではなく「必要最小限の電力」で送信します。','他局への混信を防ぐため、通信できる最小限の電力を使うのが鉄則です。','他の3つはすべて正しい原則です。','常に「必要最小限の電力」！'],
+  ['lo04','law_ops','航空移動業務で無線電話により相手局を呼び出すときの原則的な送信回数はどれか。',['相手局の呼出名称3回以下 →「こちらは」1回 → 自局の呼出名称3回以下','相手局10回 → 自局10回','自局を先に3回 → 相手局を後に3回','相手局1回のみ、自局は省略'],0,
+   '相手局3回以下 →「こちらは」1回 → 自局3回以下 です。','相手が先・自分が後、どちらも3回以下（良好なら1回ずつ）です。応答時は自局1回で足ります。','自局を先に言うことはありません。','呼出＝相手(3回以下)→こちらは→自局(3回以下)。'],
+  ['lo05','law_ops','呼出しを行ったが応答がない場合、再び呼出しを行うまでに最低限おかなければならない間隔はどれか。',['3秒以上','10秒以上','30秒以上','1分以上'],1,
+   '10秒以上です。','連続して呼び出すと他局の邪魔になるため、10秒以上あけて再呼出しします（遭難時を除く）。','3秒では短すぎます。','再呼出し間隔＝「10秒以上」。'],
+  ['lo06','law_ops','【超頻出】試験電波の発射（運用規則第39条）において、「本日は晴天なり」等の連続送信と自局呼出名称の送信時間は何秒を超えてはならないか。',['5秒間','10秒間','30秒間','1分間'],1,
+   '10秒間を超えてはなりません。','①まず聴守して混信防止 → ②「ただいま試験中(3回)」「こちらは(1回)」「自局呼出名称(3回)」 → ③「本日は晴天なり」等＋自局呼出名称を「10秒間を超えない」範囲で送信します。','30秒や1分は長すぎます。','試験電波の連続送信＝「10秒間を超えない」！'],
+  ['lo07','law_ops','試験電波を発射する前に、最初に行わなければならないことは何か。',['受信機で聴守し、他の無線局の通信に混信を与えないことを確かめる','いきなり最大電力で送信する','総務大臣に電話で許可を取る','1分間無変調の電波を出す'],0,
+   'まず聴守して、他の通信に混信を与えないことを確かめます。','空きチャンネルの確認が最優先です。','いきなり送信してはいけません。','試験電波の前＝まず聴守（混信防止）。'],
+  ['lo08','law_ops','自局に対する呼出しを受信したが、相手局の呼出符号が聞き取れなかったときの正しい応答はどれか。',['「だれかこちらを呼びましたか（Say again）」等＋自局呼出名称で応答する','無視する','適当な局名を言って応答する','電源を切る'],0,
+   '「だれかこちらを呼びましたか」等に自局呼出名称を添えて応答します。','相手不明でも応答して再送信を促します。','無視してはいけません。','相手不明の呼出→「だれかこちらを呼びましたか」。'],
+  ['lo09','law_ops','無線電話で「こちらの送信は終わり、あなたの返事を待っています」を意味する略語はどれか。',['どうぞ（OVER）','さようなら（OUT）','了解（ROGER）','訂正（CORRECTION）'],0,
+   'どうぞ（OVER）です。','通信を完全に終了するときは「さようなら（OUT）」を使います。','ROGERは了解しましたの意味です。','返事待ち＝OVER、完全終了＝OUT。'],
+  ['lo10','law_ops','無線電話で「あなたの指示を了解し、その通りに実行します」を意味する略語はどれか。',['WILCO（ウィルコ）','ROGER（ロジャー）','STANDBY（スタンバイ）','NEGATIVE（ネガティブ）'],0,
+   'WILCO（Will Comply）です。','ROGERは「受信しました（了解）」だけで実行の意味は含みません。WILCOは了解＋実行の両方です。','ROGER WILCOと重ねて言うのは冗長なので避けます。','WILCO＝了解＋実行。'],
+  ['lo11','law_ops','無線電話で言い間違いをしたときに直ちに送信する略語はどれか。',['訂正（CORRECTION）','反復（REPEAT）','待て（WAIT）','了解（ROGER）'],0,
+   '訂正（CORRECTION）です。','言い間違えたら直ちに「訂正」と言って正しい語句から言い直します。','WAITは待ての意味です。','言い間違い＝CORRECTION（訂正）。'],
+  ['lo12','law_ops','他局が既に行っている通信に混信を与える恐れがあるときは、どうしなければならないか。',['その通信が終了した後でなければ呼出しをしてはならない','そのまま割り込んで呼出しを続ける','出力を上げてかき消す','周波数を少しずらして送信する'],0,
+   'その通信が終了するまで待機しなければなりません。','遭難・緊急・安全通信を除き、割り込みは厳禁です。','終了を待つのが原則です。','他局の通信中＝終了まで待機。'],
+  ['lo13','law_ops','航空移動業務で通信の了解度（感明度）を5段階で表すとき、「完全に了解できる（最良）」はどれか。',['1','3','5','10'],2,
+   '5（ファイブ：完全に了解）です。','1＝了解不能、2＝時々了解、3＝困難だが了解、4＝了解、5＝完全に了解、の5段階です。','1は最悪（了解不能）です。','了解度は5段階、5が最良！'],
+  ['lo14','law_ops','航空移動業務における時刻の表示方法として、原則として用いられるものはどれか。',['協定世界時（UTC）の24時間制4桁（例：0930Z）','午前・午後の12時間制','和暦のみ','任意'],0,
+   '協定世界時（UTC）の24時間制4桁（Z＝ズールータイム）です。','国内通信では中央標準時（JST）を使うこともありますが、基本は24時間制4桁で誤認を防ぎます。','12時間制は午前・午後の誤認を招きます。','航空の時刻＝UTC・24時間制4桁。'],
+  ['lo15','law_ops','航空機局と航空局との通信において、通信の順序・時刻・使用周波数の決定権（通信の統制権）を持つのはどちらか。',['航空局（地上局）','航空機局','先に呼び出した方','出力が大きい方'],0,
+   '航空局（地上局）です。','多数の航空機を安全にさばくため、地上の航空局が通信を統制します（遭難通信を除く）。','航空機側が勝手に仕切ることはできません。','通信の統制＝地上の「航空局」。'],
+
+  // ================= 9. law_emg (15) =================
+  ['lm01','law_emg','【超頻出】航空移動業務における通信の優先順位（運用規則第150条）で、1位〜3位の正しい順序はどれか。',['1.遭難通信 → 2.緊急通信 → 3.無線方向探知に関する通信','1.遭難通信 → 2.安全通信 → 3.緊急通信','1.緊急通信 → 2.遭難通信 → 3.気象通信','1.遭難通信 → 2.気象通信 → 3.緊急通信'],0,
+   '1.遭難 → 2.緊急 → 3.無線方向探知 です。','全7段階は「①遭難→②緊急→③無線方向探知→④安全運航→⑤気象→⑥正常運航→⑦その他」です。','3位が「無線方向探知」である点が超頻出！','優先順位：遭難＞緊急＞方向探知＞安全運航＞気象＞正常運航。'],
+  ['lm02','law_emg','【超頻出】航空情報（NOTAM：ノータム）に関する通信の優先順位として正しい規定はどれか。',['必要に応じ「緊急通信に次いで」優先させることができる','常に最優先（遭難通信より上）である','常に最下位（その他）である','優先規定はない'],0,
+   '必要に応じ「緊急通信に次いで」優先させることができます。','滑走路閉鎖や航行援助施設の停止など緊急性の高いNOTAMは、第2位の緊急通信のすぐ次（3位格）に優先できます。','遭難通信より上になることはありません。','NOTAM＝必要に応じ「緊急通信に次いで」優先！'],
+  ['lm03','law_emg','無線電話による「遭難信号」「緊急信号」「安全信号」の正しい組み合わせはどれか。',['遭難：メーデー、緊急：パン・パン、安全：セキュリテ（各3回）','遭難：パン・パン、緊急：メーデー、安全：セキュリテ','遭難：セキュリテ、緊急：パン・パン、安全：メーデー','遭難：SOS、緊急：HELP、安全：WAIT'],0,
+   '遭難＝メーデー、緊急＝パン・パン、安全＝セキュリテ（各3回）です。','この3つは航空特で最も確実に得点したい鉄板問題です。','順番の入れ替えに注意！','MAYDAY(遭難) ＞ PAN-PAN(緊急) ＞ SECURITE(安全)。'],
+  ['lm04','law_emg','「遭難通信」を行うことができるのはどのような場合か。',['航空機が重大かつ急迫の危険に陥ったため、直ちに救助を求める場合','機内に急病人が発生したが墜落の危険はない場合','ルート上に激しい乱気流がある場合','到着が30分遅れる場合'],0,
+   '航空機が「重大かつ急迫の危険」に陥り、直ちに救助を求める場合です。','急病人は「緊急通信」、乱気流の予防通報は「安全通信」です。','3つの定義の違いを正確に区別しましょう。','重大かつ急迫の危険＝遭難通信（MAYDAY）。'],
+  ['lm05','law_emg','遭難通信を受信した航空機局が直ちにとらなければならない措置はどれか。',['すべての送信を中止し、遭難通信に混信を与える恐れのある電波の発射を止めて聴守する','自分の通信を最後まで終わらせてから聴守する','出力を上げて他局に知らせる','そのまま飛行を続ける'],0,
+   '直ちに送信を中止し、混信を防いで聴守します。','遭難通信が最優先なので、進行中の通信も即座にストップします。','終わらせてからでは遅すぎます。','遭難受信＝即座に送信中止＆聴守！'],
+  ['lm06','law_emg','遭難通信を妨害している局に対して沈黙を命じるときに用いる略語はどれか。',['シランス・メーデー（SEELONCE MAYDAY）','シランス・フィニ（SEELONCE FEENEE）','メーデー・リレー（MAYDAY RELAY）','スタンバイ（STANDBY）'],0,
+   'シランス・メーデー（SEELONCE MAYDAY）です。','遭難局や統制局が「遭難通信中だから静かにせよ！」と命じる言葉です。','シランス・フィニは沈黙の「解除」です。','沈黙命令＝シランス・メーデー。'],
+  ['lm07','law_emg','遭難通信が終了し、通常の通信を再開してよいことを知らせる略語はどれか。',['シランス・フィニ（SEELONCE FEENEE）','シランス・メーデー','メーデー・リレー','パン・パン'],0,
+   'シランス・フィニ（SEELONCE FEENEE）です。','フランス語で「沈黙終わり（フィニッシュ）」の意味です。これが発せられるまで他局は沈黙を守ります。','リレーは中継です。','終了・解除＝シランス・フィニ。'],
+  ['lm08','law_emg','遭難した航空機局自身が送信できない場合などに、他局が代わりに遭難通報を中継するときに前置する信号はどれか。',['メーデー・リレー（MAYDAY RELAY）を3回','シランス・メーデーを3回','パン・パンを3回','セキュリテを3回'],0,
+   'メーデー・リレー（MAYDAY RELAY）を3回です。','山陰に入った遭難機の代わりに、上空を飛ぶ別の飛行機が中継するときなどに使います。','リレー（中継）という言葉そのままです。','遭難中継＝メーデー・リレー3回。'],
+  ['lm09','law_emg','緊急信号（パン・パン）を受信した航空機局は、緊急通信が行われないこと等を確認できるまで、少なくとも何分間その周波数を聴守しなければならないか。',['1分間','3分間','5分間','10分間'],1,
+   '3分間以上聴守しなければなりません。','緊急信号を受信したら、まず最低3分間はその周波数を聞き続けます。','1分間ではありません。','緊急信号受信時の聴守＝「3分間」。'],
+  ['lm10','law_emg','緊急通報を送信した後、緊急の措置をとる必要がなくなったときは、どうしなければならないか。',['すべての局に対して緊急通信の取消しを送信する','そのまま黙って通常通信に戻る','シランス・フィニを送信する','電源を切る'],0,
+   'すべての局（または宛先局）に対して取消しを送信します。','周囲の局が待機・協力態勢に入っているため、必ず解除を知らせます。','シランス・フィニは遭難通信の終了です。','緊急事態解消＝速やかに取消しを送信。'],
+  ['lm11','law_emg','安全通信（セキュリテ）を行うべき具体例として、最も適切なものはどれか。',['激しい乱気流・火山灰・航行援助施設の故障など、航行に対する重大な危険を予防するための通報','エンジン全停止で不時着水する場合','乗客の急病で救急車を手配する場合','燃料の残量を会社に報告する場合'],0,
+   '航行に対する重大な危険の予防（気象警報・施設故障等）です。','不時着水は「遭難」、急病人は「緊急」です。','予防＝安全通信と覚えましょう。','危険の予防通報＝安全通信（セキュリテ）。'],
+  ['lm12','law_emg','国際航空緊急周波数「121.5 MHz」を航空機局が使用できる場合として、正しいものはどれか。',['遭難・緊急通信、通常周波数で連絡できない非常時、ELT試験、方向探知等','日常の業務連絡や雑談','空港の天気予報を聞くため','常にメイン周波数として使用'],0,
+   '遭難・緊急時や通常周波数が使えない非常時などに限定されます。','世界共通の緊急用チャンネルなので、日常の連絡には使えません。','121.5MHzは緊急時専用です。','121.5MHz＝国際緊急周波数（日常使用NG）。'],
+  ['lm13','law_emg','遭難通報に含めるべき事項として、最も重要で必ず伝えるべき組み合わせはどれか。',['遭難航空機の識別（呼出符号）、位置、遭難の種類・状況、求める救助の種類','機体の塗装色と製造年','出発地の気温と湿度','機長の免許番号'],0,
+   '識別、位置、遭難の種類・状況、求める救助の種類などです。','救助隊が「誰を・どこへ・どうやって」助けに行けばよいか分かる情報を簡潔に伝えます。','機体の色などは補助情報です。','遭難通報＝誰・どこ・何が起きた・何が必要。'],
+  ['lm14','law_emg','航空移動業務の優先順位7段階において、「気象に関する通信」と「航空機の安全運航に関する通信」ではどちらが優先されるか。',['航空機の安全運航に関する通信（4位）が気象（5位）より優先される','気象に関する通信が優先される','同順位である','両方ともその他に含まれる'],0,
+   '4位：安全運航 ＞ 5位：気象 ＞ 6位：正常運航 です。','「安全運航」が先、次に「気象」、その次に「正常運航」と覚えましょう。','気象の方が先と間違えやすいポイントです。','4.安全運航 ＞ 5.気象 ＞ 6.正常運航。'],
+  ['lm15','law_emg','遭難通信を受信した航空機局が、遭難局の近くにおり、かつ他の航空局から応答がないときにとるべき行動は何か。',['直ちに応答し、遭難通報を受信した旨を伝えて救助に協力する（必要に応じ中継する）','航空局ではないので無視する','周波数を変えて逃げる','着陸してから報告する'],0,
+   '直ちに応答して救助に協力し、必要なら航空局へ中継（MAYDAY RELAY）します。','人命救助が最優先です。','無視してはいけません。','応答なき遭難通信→自ら応答・中継！'],
+
+  // ================= 10. law_sup (15) =================
+  ['ls01','law_sup','「義務航空機局」の運用義務時間はどのように定められているか。',['航空機の航行中は常時運用しなければならない','離陸と着陸の前後10分間のみ','夜間飛行中のみ','機長の判断で任意'],0,
+   '航空機の航行中は常時運用しなければなりません。','安全確保のため、飛んでいる間はずっと運用義務があります。','離着陸時だけではありません。','義務航空機局の運用義務時間＝「航行中常時」。'],
+  ['ls02','law_sup','航空機局が航行中にやむを得ず聴守（ワッチ）を中止し、または再開しようとするときは、どうしなければならないか。',['責任航空局（管制機関等）にその旨を通知する','誰にも言わずに電源を切る','総務大臣に郵送で届け出る','1時間後に連絡する'],0,
+   '責任航空局にその旨を通知します。','連絡が途絶えると遭難と誤認されるため、必ず事前に航空局へ伝えます。','無断で聴守を止めてはいけません。','聴守の中止・再開＝航空局へ通知。'],
+  ['ls03','law_sup','総務大臣は、無線局の発射する電波の質が総務省令に適合していないと認めるとき、どのような命令を出すことができるか。',['臨時に電波の発射の停止を命ずることができる','直ちに免許を永久剥奪する','無線従事者を逮捕する','航空機の飛行を禁止する'],0,
+   '臨時に「電波の発射の停止」を命ずることができます。','混信を防ぐためまず電波を止めさせ、修理・適合確認後に解除されます。','いきなり永久剥奪や逮捕はありません。','電波の質不適合→臨時の電波発射停止命令。'],
+  ['ls04','law_sup','総務大臣から臨時の電波発射停止命令を受けた後、修理を終えて運用を再開したいときはどうするか。',['適合するに至った旨を総務大臣に申し出て、試験電波を発射して検査を受ける','自分の判断ですぐ再開する','1週間待てば自動で再開できる','別の周波数に変えて再開する'],0,
+   '総務大臣に申し出て、試験電波を発射して適合の確認を受けます。','勝手に再開してはいけません。','確認後に停止命令が解除されます。','停止解除＝申出→試験電波で確認。'],
+  ['ls05','law_sup','総務大臣は、電波法の施行を確保するため特に必要があるとき、職員を無線局に派遣して何を行うことができるか。',['臨時検査','機体の解体','運賃の査定','パイロットの健康診断'],0,
+   '臨時検査を行うことができます。','設備・資格・備付書類などを必要に応じて検査します。','定期検査とは別の権限です。','必要時＝総務大臣による「臨時検査」。'],
+  ['ls06','law_sup','無線局の免許人が、総務大臣に報告しなければならない事項（電波法第80条）の組み合わせとして正しいものはどれか。',['遭難・緊急・安全・非常通信を行ったとき、および電波法違反の運用を認めたとき','毎日の離着陸時刻','天気予報を受信したとき','試験電波を発射したとき'],0,
+   '遭難・緊急・安全・非常通信を行ったとき、および電波法違反の運用を認めたときです。','所定の様式で速やかに総合通信局長（総務大臣）へ報告する義務があります。','試験電波は報告不要です。','総務大臣への報告＝遭難・緊急・安全・非常＋違反発見。'],
+  ['ls07','law_sup','「非常通信」を行うことができるのはどのような場合か。',['地震・台風・洪水・火災等の非常事態が発生し、有線通信を利用できないか著しく困難な場合','航空機が墜落しそうな場合','携帯電話の充電が切れた場合','会社に急ぎの連絡がある場合'],0,
+   '地震・台風等の非常事態で有線通信が使えないときに、人命救助・災害救援等のために行います。','航空機の墜落危機は「遭難通信」です。','遭難通信と非常通信の違いは頻出！','非常通信＝地震・台風等で有線不通のとき。'],
+  ['ls08','law_sup','無線局を廃止したとき、免許人は総務大臣に対してどうしなければならないか。',['遅滞なくその旨を届け出る','あらかじめ許可を受ける','何も手続しなくてよい','1年後に報告する'],0,
+   '遅滞なく総務大臣に届け出ます。','廃止は「事前許可」ではなく「届出」です（2025年改正で紙の免許状返納は不要になり、免許記録が抹消されます）。','許可ではありません。','無線局の廃止＝届出！'],
+  ['ls09','law_sup','無線従事者を選任し、または解任したとき、免許人はどうしなければならないか。',['遅滞なく総務大臣に届け出る','あらかじめ許可を受ける','次の定期検査まで待つ','届出不要'],0,
+   '遅滞なく総務大臣に届け出ます。','誰が無線局を操作しているかを国が把握するため、選任・解任とも遅滞なく届け出ます。','事前許可ではありません。','従事者の選任・解任＝遅滞なく届出。'],
+  ['ls10','law_sup','航空機局が地上にある間（駐機中など）は、原則として電波を発射してよいか。',['試験・調整や航空局との必要な通信などを除き、原則として発射してはならない','いつでも自由に発射してよい','夜間だけ発射してよい','最大電力なら発射してよい'],0,
+   '必要な通信や試験等を除き、原則として発射してはなりません。','空港周辺の混信防止のため、不要な電波発射は制限されています。','管制クリアランス取得などは必要な通信なのでOKです。','地上駐機中＝不要な電波発射は禁止。'],
+  ['ls11','law_sup','総務大臣が無線局の「運用の停止」を命ずることができる期間は最長どれくらいか。',['1ヶ月以内','3ヶ月以内','6ヶ月以内','1年以内'],1,
+   '3ヶ月以内です。','免許人が電波法に違反したとき、3ヶ月以内の運用停止、または運用許容時間・周波数・電力の制限を命じられます。','従事者の業務従事停止と同じく「3ヶ月以内」です。','運用停止も従事停止も＝最長「3ヶ月以内」！'],
+  ['ls12','law_sup','免許を受けずに無断で無線局を開設・運用した者に対する電波法の罰則はどれか。',['1年以下の懲役または100万円以下の罰金','注意のみ','1万円の過料','免許の1ヶ月停止'],0,
+   '1年以下の懲役または100万円以下の罰金です。','さらに重要無線通信（航空無線等）に妨害を与えた場合は、5年以下の懲役または250万円以下の罰金と極めて重くなります。','軽い過料ではありません。','不法開設＝1年以下懲役 or 100万円以下罰金。'],
+  ['ls13','law_sup','【超頻出】偽りの遭難通信（虚偽のメーデー）を発した者に対する罰則はどれか。',['3ヶ月以上10年以下の懲役','1年以下の懲役または100万円以下の罰金','50万円以下の罰金','注意処分'],0,
+   '3ヶ月以上10年以下の懲役です。','罰金刑の選択がなく必ず懲役刑となる、電波法で最も重い罰則の一つです。','罰金で済むわけではありません。','虚偽の遭難通信＝3ヶ月以上10年以下の懲役！'],
+  ['ls14','law_sup','無線局の免許が効力を失ったとき（廃止・取消し等）、直ちに講じなければならない措置は何か。',['空中線を撤去する等、電波の発射を確実に防止する措置を講ずる','そのまま電源を入れっぱなしにする','アンテナだけ残して自由に受信する','特に何もしなくてよい'],0,
+   '空中線を撤去するなど、電波の発射を防止する措置を講じます。','無免許で電波が出てしまう事故を防ぐためです。','放置は不可です。','免許失効＝空中線撤去等で電波発射防止。'],
+  ['ls15','law_sup','義務航空機局の無線設備が故障し、航空法上の規定に適合しなくなったときはどうすべきか。',['速やかに修理し、修理完了までは原則として運航を制限・関係機関へ連絡する','故障したまま通常通り飛行する','次の定期検査まで放置する','電源を抜いて隠す'],0,
+   '速やかに修理し、安全を確保します。','義務航空機局は航空機の安全運航に必須の設備です。','放置しての飛行は法令違反です。','義務局の故障＝速やかに修理・安全確保。']
+];
+
+const QUESTIONS = RAW_Q.map(r => ({
+  id: r[0], cat: r[1], q: r[2], choices: r[3], ans: r[4],
+  concl: r[5], easy: r[6], others: r[7], tip: r[8], svg: r[9] || null
+}));
+
+/* ============================================================================
+   3. 40 FLASHCARDS & PHONETIC TABLE
+   ============================================================================ */
+const FLASHCARDS = [
+  ['f01','2025法改正','紙の「無線局免許状」の扱い','2025年10月施行改正で廃止！\n電子の「免許記録」へ移行'],
+  ['f02','2025法改正','紙で免許内容の証明が必要なとき','総務大臣に請求して\n「免許事項証明書」の交付を受ける'],
+  ['f03','2025法改正','免許記録の備付け4方法','①電子閲覧 ②電子写し\n③印刷物 ④免許事項証明書'],
+  ['f04','2025法改正','無線業務日誌と時計は廃止？','廃止されていない！\n引き続き備付け必須（日誌は2年保存）'],
+  ['f05','公式','波長 λ (m) の公式','λ ＝ 300 ÷ f (MHz)\n例：120MHz → 2.5m'],
+  ['f06','公式','VHF見通し距離 d (km)','d ≒ 4.12 × (√h1 ＋ √h2)\n※hは高さ(m)'],
+  ['f07','公式','AM変調度 m (%)','m ＝ (Amax − Amin) ÷ (Amax ＋ Amin) × 100'],
+  ['f08','公式','占有周波数帯幅 (A3E / J3E)','A3E(AM) ＝ 2 × fm\nJ3E(SSB) ＝ 1 × fm'],
+  ['f09','公式','一次レーダーの距離 R (m)','R ＝ 往復時間(μs) × 150'],
+  ['f10','公式','VSWR（純抵抗負荷）','大きい抵抗 ÷ 小さい抵抗\n完全整合時は「1」'],
+  ['f11','公式','デシベル（電力比）','2倍＝+3dB、4倍＝+6dB\n10倍＝+10dB、100倍＝+20dB'],
+  ['f12','公式','並列2抵抗の合成抵抗','R ＝ (R1 × R2) ÷ (R1 ＋ R2)\n（積 ÷ 和）'],
+  ['f13','公式','蓄電池の直列 vs 並列','直列：電圧アップ・容量同じ\n並列：電圧同じ・容量アップ'],
+  ['f14','半導体','トランジスタの矢印','エミッタ(E)に付く\nNPN＝外向き、PNP＝内向き'],
+  ['f15','半導体','FETの3電極','ゲート(G)・ドレイン(D)・ソース(S)'],
+  ['f16','周波数','航空VHF音声通信','118〜137 MHz\n垂直偏波・A3E（AM電話）'],
+  ['f17','周波数','VOR / ILSローカライザー','108〜117.95 MHz（VHF・水平偏波）'],
+  ['f18','周波数','国際航空緊急周波数','121.5 MHz（軍用は243MHz）'],
+  ['f19','周波数','ILSマーカービーコン','75 MHz（OM青・MM橙・IM白）'],
+  ['f20','周波数','ATCトランスポンダ(SSR)','地上質問：1,030 MHz\n機上応答：1,090 MHz'],
+  ['f21','周波数','ELT（救命無線機）','衛星用：406 MHz\nホーミング用：121.5 MHz'],
+  ['f22','コード','スコーク 7500 / 7600 / 7700','7500＝ハイジャック\n7600＝無線故障\n7700＝緊急事態'],
+  ['f23','航行援助','VOR vs DME','VOR＝VHF・位相差・磁方位\nDME＝UHF・往復時間・斜距離'],
+  ['f24','航行援助','ILSの3要素','ローカライザー(左右VHF)\nグライドパス(上下UHF)\nマーカー(距離75MHz)'],
+  ['f25','航行援助','トランスポンダの ON / ALT / IDENT','ON＝モードA(識別)\nALT＝モードC(高度追加)\nIDENT＝画面強調'],
+  ['f26','機器','気象レーダーの TILT / GAIN','TILT＝アンテナ上下角\nGAIN＝受信感度調整'],
+  ['f27','機器','スケルチ(SQ) / AGC','SQ＝無信号雑音消去\nAGC＝受信出力を一定に保つ'],
+  ['f28','機器','スーパーヘテロダイン順序','高周波増幅→周波数変換→中間周波増幅→検波→低周波増幅'],
+  ['f29','機器','影像（イメージ）周波数','fr ＋ 2 × fIF（上側ヘテロダイン）'],
+  ['f30','アンテナ','半波長ダイポール / 1/4接地','ダイポール：λ/2・73Ω・8の字\n接地：λ/4・36Ω・機体利用'],
+  ['f31','法規','航空特の操作範囲','国内・非運送事業・50W以下・25,010kHz以上・無線電話・外部転換'],
+  ['f32','法規','免許の有効期間','原則 5年以内\n義務航空機局は「無期限」'],
+  ['f33','法規','再免許・定期検査・日誌保存','再免許：満了前3〜6ヶ月\n定期検査：1年ごと\n日誌保存：2年間'],
+  ['f34','法規','返納期限（従事者免許証）','発見後「10日以内」に総務大臣へ返納'],
+  ['f35','法規','試験電波の連続送信時間','「本日は晴天なり」等＋呼出名称は\n「10秒間を超えないこと」'],
+  ['f36','法規','優先順位7段階（上位5つ）','①遭難 ②緊急 ③無線方向探知\n④安全運航 ⑤気象'],
+  ['f37','法規','NOTAMの優先順位','必要に応じ「緊急通信に次いで」優先させることができる'],
+  ['f38','法規','3大緊急通信信号','遭難：メーデー\n緊急：パン・パン\n安全：セキュリテ（各3回）'],
+  ['f39','法規','シランス・メーデー / フィニ','シランス・メーデー＝沈黙命令\nシランス・フィニ＝沈黙解除'],
+  ['f40','法規','虚偽の遭難通信の罰則','3ヶ月以上10年以下の懲役（罰金刑なし！）']
+].map(f => ({ id: f[0], cat: f[1], front: f[2], back: f[3] }));
+
+const PHONETIC_ALPHA = [
+  ['A','Alfa','アルファ'],['B','Bravo','ブラボー'],['C','Charlie','チャーリー'],['D','Delta','デルタ'],
+  ['E','Echo','エコー'],['F','Foxtrot','フォックストロット'],['G','Golf','ゴルフ'],['H','Hotel','ホテル'],
+  ['I','India','インディア'],['J','Juliett','ジュリエット'],['K','Kilo','キロ'],['L','Lima','リマ'],
+  ['M','Mike','マイク'],['N','November','ノベンバー'],['O','Oscar','オスカー'],['P','Papa','パパ'],
+  ['Q','Quebec','ケベック'],['R','Romeo','ロメオ'],['S','Sierra','シエラ'],['T','Tango','タンゴ'],
+  ['U','Uniform','ユニフォーム'],['V','Victor','ビクター'],['W','Whiskey','ウィスキー'],['X','X-ray','エックスレイ'],
+  ['Y','Yankee','ヤンキー'],['Z','Zulu','ズールー']
+];
+const PHONETIC_NUMS = [
+  ['0','Zero','ズィーロ'],['1','One','ワン'],['2','Two','トゥー'],['3','Three','トゥリー'],
+  ['4','Four','フォウアー'],['5','Fife','ファイフ'],['6','Six','シックス'],['7','Seven','セヴン'],
+  ['8','Eight','エイト'],['9','Niner','ナイナー']
+];
+const ALPHA_MAP = Object.fromEntries(PHONETIC_ALPHA.map(p => [p[0], { word: p[1], kana: p[2] }]));
+
+const ERR_TAGS = [
+  { id: 'lack', label: '知識不足' },
+  { id: 'num',  label: '数字の混同' },
+  { id: 'trap', label: 'ひっかけ・読み違い' },
+  { id: 'math', label: '計算ミス' }
+];
+
+/* ============================================================================
+   4. STATE MANAGEMENT & SM-2 (IN-MEMORY + FIRESTORE REALTIME SYNC)
+   ============================================================================ */
+function defaultState() {
+  return {
+    progress: {},     // qId -> { reps, interval, ease, nextReview, correct, wrong, lucky, bookmarked }
+    errorTags: { lack: 0, num: 0, trap: 0, math: 0 },
+    flashcards: {},   // fcId -> 'known' | 'learning'
+    examHistory: [],  // { date, eng, law, pass }
+    streak: { count: 0, lastDate: '' },
+    prefs: { dark: false, recallFirst: false, shuffleChoices: true },
+    updatedAt: 0
+  };
+}
+
+let state = defaultState();
+let currentView = 'home';
+let cloudMode = 'ローカル保存のみ（オフライン）';
+let cloudStatus = 'オフライン';
+let syncKey = DEFAULT_SYNC_KEY || '';
+let cloudSaveFn = null;
+let setSyncKeyFn = null;
+let reconnectCloudFn = null;
+let customFbConfig = null;
+
+try {
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get('key')) syncKey = sp.get('key').trim();
+} catch (e) {}
+
+function getProg(qId) {
+  if (!state.progress[qId]) {
+    state.progress[qId] = { reps: 0, interval: 0, ease: 2.5, nextReview: 0, correct: 0, wrong: 0, lucky: false, bookmarked: false };
+  }
+  return state.progress[qId];
+}
+
+function bumpStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.streak.lastDate === today) return;
+  const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  state.streak.count = (state.streak.lastDate === yest) ? state.streak.count + 1 : 1;
+  state.streak.lastDate = today;
+}
+
+function recordAnswer(qId, isCorrect, isConfident) {
+  const p = getProg(qId);
+  const now = Date.now();
+  const DAY = 86400000;
+  if (isCorrect) {
+    p.correct++;
+    p.lucky = !isConfident;
+    if (!isConfident) {
+      p.reps = 1; p.interval = 1; p.nextReview = now + DAY;
+    } else {
+      if (p.reps === 0) p.interval = 1;
+      else if (p.reps === 1) p.interval = 3;
+      else p.interval = Math.round(p.interval * p.ease);
+      p.reps++;
+      p.ease = Math.max(1.3, p.ease + 0.1);
+      p.nextReview = now + p.interval * DAY;
+    }
+  } else {
+    p.wrong++;
+    p.lucky = false;
+    p.reps = 0; p.interval = 0;
+    p.ease = Math.max(1.3, p.ease - 0.2);
+    p.nextReview = now;
+  }
+  bumpStreak();
+  saveState();
+}
+
+function saveState() {
+  state.updatedAt = Date.now();
+  if (typeof cloudSaveFn === 'function') cloudSaveFn(state);
+}
+
+window._applyRemote = function(data) {
+  if (data && typeof data === 'object') {
+    const remoteTs = Number(data.updatedAt || data._t || 0);
+    const localTs = Number(state.updatedAt || 0);
+    if (localTs > 0 && remoteTs > 0 && remoteTs < localTs) return;
+    state = Object.assign(defaultState(), data);
+    if (!state.errorTags) state.errorTags = { lack: 0, num: 0, trap: 0, math: 0 };
+    if (!state.prefs) state.prefs = { dark: false, recallFirst: false, shuffleChoices: true };
+    applyTheme();
+    render();
+  }
+};
+
+/* ============================================================================
+   5. UI UTILITIES (THEME, TOAST, MODAL, COPY, ESCAPE)
+   ============================================================================ */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.prefs.dark ? 'dark' : 'light');
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = state.prefs.dark ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  state.prefs.dark = !state.prefs.dark;
+  applyTheme();
+  saveState();
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toastEl');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+let modalCb = null;
+function openModal(title, msg, onOk) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  modalCb = onOk;
+  document.getElementById('modalBg').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modalBg').style.display = 'none';
+  modalCb = null;
+}
+document.getElementById('modalOk').onclick = () => { const c = modalCb; closeModal(); if (c) c(); };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function copyText(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  toast(msg || 'コピーしました');
+}
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function updateSyncBadge() {
+  const b = document.getElementById('syncBadge');
+  if (!b) return;
+  b.textContent = syncKey ? `☁️ ${syncKey.slice(0, 8)}` : `☁️ ${cloudStatus.slice(0, 8)}`;
+}
+
+function switchView(v) {
+  if (v !== 'phonetic') stopAudio();
+  currentView = v;
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.classList.toggle('active', el.dataset.nav === v);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  render();
+}
+
+function render() {
+  updateSyncBadge();
+  const root = document.getElementById('appRoot');
+  if (!root) return;
+  if (currentView === 'home') renderHome(root);
+  else if (currentView === 'study') renderStudy(root);
+  else if (currentView === 'exam') renderExam(root);
+  else if (currentView === 'phonetic') renderPhonetic(root);
+  else if (currentView === 'tools') renderTools(root);
+}
+
+/* ============================================================================
+   6. VIEW 1: HOME DASHBOARD
+   ============================================================================ */
+function renderHome(root) {
+  const now = Date.now();
+  let mastered = 0, due = 0, weak = 0, bm = 0;
+  QUESTIONS.forEach(q => {
+    const p = state.progress[q.id];
+    if (!p) return;
+    if (p.reps >= 1 && !p.lucky) mastered++;
+    if (p.nextReview > 0 && p.nextReview <= now) due++;
+    if (p.wrong > 0 || p.lucky) weak++;
+    if (p.bookmarked) bm++;
+  });
+  const pct = Math.round((mastered / QUESTIONS.length) * 100);
+
+  const totalErr = Object.values(state.errorTags).reduce((a, b) => a + b, 0);
+  const errHtml = totalErr > 0 ? `
+    <div class="card">
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;">📊 失点パターン診断（誤答原因タグ集計）</div>
+      ${ERR_TAGS.map(t => {
+        const cnt = state.errorTags[t.id] || 0;
+        const ep = Math.round((cnt / totalErr) * 100);
+        return `
+          <div style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:3px;">
+              <span>${t.label}</span><span>${cnt}回 (${ep}%)</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${ep}%;background:var(--danger);"></div></div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  const catBlock = (subj, title) => `
+    <div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">${title}</div>
+      <div class="grid-2">
+        ${CATEGORIES.filter(c => c.subj === subj).map(c => {
+          const qs = QUESTIONS.filter(q => q.cat === c.id);
+          const ok = qs.filter(q => state.progress[q.id] && state.progress[q.id].reps >= 1 && !state.progress[q.id].lucky).length;
+          const cp = Math.round((ok / qs.length) * 100);
+          return `
+            <button onclick="startQuiz({cat:'${c.id}',mode:'all'})" style="text-align:left;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px;">
+                <span>${c.name}</span><span style="color:var(--primary);">${ok}/${qs.length}</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${cp}%;"></div></div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  root.innerHTML = `
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>航空特殊無線技士 合格ダッシュボード</h1>
+          <p>2025年10月法改正対応・全150問・図解12種・SM-2間隔反復</p>
+        </div>
+        <span style="background:rgba(255,255,255,0.22);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">🔥 連続 ${state.streak.count}日</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-lbl">合格準備度</div><div class="stat-val">${pct}%</div><div class="stat-sub">${mastered} / ${QUESTIONS.length}問習得</div></div>
+        <div class="stat-box"><div class="stat-lbl">今日の復習(SM-2)</div><div class="stat-val">${due}件</div><div class="stat-sub">忘却曲線ベース</div></div>
+        <div class="stat-box"><div class="stat-lbl">要復習・カン</div><div class="stat-val">${weak}件</div><div class="stat-sub">誤答＆あいまい</div></div>
+        <div class="stat-box"><div class="stat-lbl">ブックマーク</div><div class="stat-val">${bm}件</div><div class="stat-sub">あとで確認</div></div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <button class="action-tile featured" onclick="startQuiz({cat:'all',mode:'science'})">
+        <div class="tile-ico">🧠</div>
+        <div><div class="tile-title">科学的最強ミックス 10問</div><div class="tile-desc">SM-2復習＋工学/法規交互出題</div></div>
+      </button>
+      <button class="action-tile" onclick="studyTab='math';switchView('study')">
+        <div class="tile-ico">🧮</div>
+        <div><div class="tile-title">電卓なし計算ドリル</div><div class="tile-desc">全7パターン無限自動生成</div></div>
+      </button>
+      <button class="action-tile" onclick="switchView('exam')">
+        <div class="tile-ico">⏱</div>
+        <div><div class="tile-title">本番形式 模擬試験</div><div class="tile-desc">24問・60分・合否判定</div></div>
+      </button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <button class="action-tile" onclick="toolsTab='cheat';switchView('tools')">
+        <div class="tile-ico">📖</div>
+        <div><div class="tile-title">赤シート対応チートシート</div><div class="tile-desc">2025法改正・公式・7500/7600/7700</div></div>
+      </button>
+      <button class="action-tile" onclick="switchView('phonetic')">
+        <div class="tile-ico">🎙</div>
+        <div><div class="tile-title">電気通信術トレーナー</div><div class="tile-desc">公式基準(-3/-1点)採点・送話ペース</div></div>
+      </button>
+    </div>
+
+    ${errHtml}
+
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">分野別の進捗（タップで演習開始）</div>
+      ${catBlock('eng', '無線工学（全75問 / 本番12問・8問以上合格）')}
+      ${catBlock('law', '法規（全75問 / 本番12問・8問以上合格）')}
+    </div>
+  `;
+}
+
+/* ============================================================================
+   7. VIEW 2: STUDY (150Q PRACTICE + RECALL-FIRST + MATH DRILL)
+   ============================================================================ */
+let studyTab = 'quiz'; // quiz | math
+let qFilter = { cat: 'all', mode: 'all' };
+let qQueue = [], qIdx = 0, qActive = false, qChoiceOrder = [0,1,2,3], qSelected = null, qConfident = true, qRevealChoices = true, qTagged = false;
+
+function startQuiz(opts) {
+  studyTab = 'quiz';
+  qFilter.cat = opts.cat || 'all';
+  qFilter.mode = opts.mode || 'all';
+  buildQueue();
+  switchView('study');
+}
+
+function buildQueue() {
+  const now = Date.now();
+  let list = QUESTIONS.filter(q => qFilter.cat === 'all' || q.cat === qFilter.cat);
+
+  if (qFilter.mode === 'science') {
+    const dueL = QUESTIONS.filter(q => state.progress[q.id] && state.progress[q.id].nextReview > 0 && state.progress[q.id].nextReview <= now);
+    const weakL = QUESTIONS.filter(q => state.progress[q.id] && (state.progress[q.id].wrong > 0 || state.progress[q.id].lucky));
+    const unseenL = QUESTIONS.filter(q => !state.progress[q.id] || (state.progress[q.id].correct + state.progress[q.id].wrong === 0));
+    const pool = [...new Set([...dueL, ...weakL, ...unseenL, ...QUESTIONS])];
+    const eng = pool.filter(q => q.cat.startsWith('eng')).sort(() => Math.random() - 0.5).slice(0, 5);
+    const law = pool.filter(q => q.cat.startsWith('law')).sort(() => Math.random() - 0.5).slice(0, 5);
+    list = [];
+    for (let i = 0; i < 5; i++) { if (eng[i]) list.push(eng[i]); if (law[i]) list.push(law[i]); }
+  } else {
+    if (qFilter.mode === 'unseen') list = list.filter(q => !state.progress[q.id] || (state.progress[q.id].correct + state.progress[q.id].wrong === 0));
+    else if (qFilter.mode === 'wrong') list = list.filter(q => state.progress[q.id] && (state.progress[q.id].wrong > 0 || state.progress[q.id].lucky));
+    else if (qFilter.mode === 'bookmark') list = list.filter(q => state.progress[q.id] && state.progress[q.id].bookmarked);
+    else if (qFilter.mode === 'due') {
+      list = list.filter(q => state.progress[q.id] && state.progress[q.id].nextReview > 0 && state.progress[q.id].nextReview <= now);
+      if (!list.length) { toast('今日の復習は完了済み！未習得から出題します'); list = QUESTIONS.filter(q => !state.progress[q.id] || state.progress[q.id].wrong > 0); }
+    }
+    list = [...list].sort(() => Math.random() - 0.5);
+  }
+  qQueue = list;
+  qIdx = 0;
+  qActive = list.length > 0;
+  prepQuestion();
+}
+
+function prepQuestion() {
+  qSelected = null;
+  qConfident = true;
+  qTagged = false;
+  qRevealChoices = !state.prefs.recallFirst;
+  qChoiceOrder = [0, 1, 2, 3];
+  if (state.prefs.shuffleChoices) qChoiceOrder.sort(() => Math.random() - 0.5);
+}
+
+function renderStudy(root) {
+  root.innerHTML = `
+    <div class="subtabs">
+      <button class="subtab ${studyTab==='quiz'?'active':''}" onclick="studyTab='quiz';render()">📝 問題演習（150問）</button>
+      <button class="subtab ${studyTab==='math'?'active':''}" onclick="studyTab='math';if(!mathProb)genMath();render()">🧮 電卓なし計算ドリル</button>
+    </div>
+    <div id="studyBody"></div>
+  `;
+  const body = document.getElementById('studyBody');
+  if (studyTab === 'math') renderMathDrill(body);
+  else renderQuizBody(body);
+}
+
+function renderQuizBody(body) {
+  if (!qActive) {
+    body.innerHTML = `
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;margin-bottom:12px;">出題条件を設定</div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">分野</label>
+          <select id="catSel" class="select">
+            <option value="all" ${qFilter.cat==='all'?'selected':''}>全10分野ミックス（150問）</option>
+            ${CATEGORIES.map(c => `<option value="${c.id}" ${qFilter.cat===c.id?'selected':''}>[${c.subj==='eng'?'工学':'法規'}] ${c.name} (15問)</option>`).join('')}
+          </select>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">フィルター</label>
+          <div class="grid-3">
+            ${[['all','すべて'],['unseen','未解答'],['wrong','誤答・カン'],['bookmark','ブックマーク'],['due','SM-2復習待ち'],['science','科学的最強10問']].map(([m,l]) => `
+              <button onclick="qFilter.mode='${m}';render()" class="btn btn-sm ${qFilter.mode===m?'btn-primary':'btn-soft'}">${l}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <label class="toggle-row">
+            <span>🧠 想起ファースト（選択肢を隠す）</span>
+            <input type="checkbox" ${state.prefs.recallFirst?'checked':''} onchange="state.prefs.recallFirst=this.checked;saveState()">
+          </label>
+          <label class="toggle-row">
+            <span>🔀 選択肢を毎回シャッフル</span>
+            <input type="checkbox" ${state.prefs.shuffleChoices?'checked':''} onchange="state.prefs.shuffleChoices=this.checked;saveState()">
+          </label>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="qFilter.cat=document.getElementById('catSel').value;buildQueue();if(!qQueue.length)toast('該当する問題がありません');render()">演習をスタート</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = qQueue[qIdx];
+  const p = getProg(q.id);
+  const cat = CATEGORIES.find(c => c.id === q.cat);
+  const answered = qSelected !== null;
+  const isCorrect = answered && qSelected === q.ans;
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <button class="btn btn-soft btn-sm" onclick="qActive=false;render()">← 条件変更</button>
+      <span style="font-size:12px;font-weight:800;color:var(--text-muted);">${qIdx + 1} / ${qQueue.length} 問</span>
+      <button class="btn btn-sm ${p.bookmarked?'btn-warn':'btn-soft'}" onclick="toggleBm('${q.id}')">${p.bookmarked?'★ 保存済':'☆ 保存'}</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span class="badge ${cat.subj==='law'?'badge-law':''}">${cat.subj==='eng'?'無線工学':'法規'}</span>
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">${cat.name}</span>
+      </div>
+      <div style="font-size:15px;font-weight:800;line-height:1.6;margin-bottom:10px;">${esc(q.q)}</div>
+      ${q.svg && SVGS[q.svg] ? `<div class="svg-wrap">${SVGS[q.svg]}</div>` : ''}
+
+      ${!answered && !qRevealChoices ? `
+        <div style="text-align:center;padding:18px;background:var(--surface-2);border-radius:12px;margin:12px 0;">
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;">🧠 まずは頭の中で答えを思い出してみましょう！</div>
+          <button class="btn btn-primary" onclick="qRevealChoices=true;render()">選択肢を表示する</button>
+        </div>
+      ` : `
+        ${!answered ? `
+          <div class="toggle-row" style="margin-bottom:10px;">
+            <span>解答前の自信度：</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm ${qConfident?'btn-primary':'btn-soft'}" onclick="qConfident=true;render()">自信あり</button>
+              <button class="btn btn-sm ${!qConfident?'btn-warn':'btn-soft'}" onclick="qConfident=false;render()">あいまい(カン)</button>
+            </div>
+          </div>
+        ` : ''}
+        <div>
+          ${qChoiceOrder.map((origIdx, dispIdx) => {
+            let cls = '';
+            if (answered) {
+              if (origIdx === q.ans) cls = 'correct';
+              else if (origIdx === qSelected) cls = 'wrong';
+              else cls = 'dim';
+            }
+            return `
+              <button class="choice-btn ${cls}" ${answered?'disabled':`onclick="pickChoice(${origIdx})"`}>
+                <span class="choice-num">${dispIdx + 1}</span>
+                <span>${esc(q.choices[origIdx])}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </div>
+
+    ${answered ? `
+      <div class="card" style="border:2px solid ${isCorrect?'var(--success)':'var(--danger)'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:15px;font-weight:800;color:${isCorrect?'var(--success)':'var(--danger)'};">
+            ${isCorrect ? (qConfident ? '⭕ 正解！' : '⭕ 正解（あいまい→明日再出題）') : '❌ 不正解（優先復習に追加）'}
+          </span>
+          <span class="badge">次回: ${p.interval===0?'即時':p.interval+'日後'}</span>
+        </div>
+
+        ${(!isCorrect || !qConfident) && !qTagged ? `
+          <div style="background:var(--surface-2);padding:10px;border-radius:10px;margin-bottom:10px;">
+            <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">📌 失点・迷いの原因を記録（ホームで弱点診断に反映）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${ERR_TAGS.map(t => `<button class="btn btn-soft btn-sm" onclick="tagError('${t.id}')">${t.label}</button>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="exp-box exp-1"><div class="exp-lbl">① ズバリ結論</div><div style="font-weight:800;">${esc(q.concl)}</div></div>
+        <div class="exp-box exp-2"><div class="exp-lbl">② 初心者向けかみ砕き解説</div><div>${esc(q.easy)}</div></div>
+        <div class="exp-box exp-3"><div class="exp-lbl">③ 他の選択肢が×の理由</div><div>${esc(q.others)}</div></div>
+        <div class="exp-box exp-4"><div class="exp-lbl">④ 暗記のコツ・キーワード</div><div style="font-weight:800;">${esc(q.tip)}</div></div>
+
+        <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="nextQ()">
+          ${qIdx + 1 < qQueue.length ? '次の問題へ →' : '演習を終了してホームへ'}
+        </button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function pickChoice(origIdx) {
+  qSelected = origIdx;
+  const q = qQueue[qIdx];
+  recordAnswer(q.id, origIdx === q.ans, qConfident);
+  render();
+}
+function tagError(tagId) {
+  state.errorTags[tagId] = (state.errorTags[tagId] || 0) + 1;
+  qTagged = true;
+  saveState();
+  toast('原因タグを記録しました');
+  render();
+}
+function toggleBm(qId) {
+  const p = getProg(qId);
+  p.bookmarked = !p.bookmarked;
+  saveState();
+  render();
+}
+function nextQ() {
+  if (qIdx + 1 < qQueue.length) { qIdx++; prepQuestion(); window.scrollTo({top:0,behavior:'instant'}); render(); }
+  else { qActive = false; toast('演習お疲れさまでした！'); switchView('home'); }
+}
+
+/* --- Infinite No-Calculator Math Drill (7 types) --- */
+let mathType = 0, mathProb = null, mathUser = '', mathChecked = false;
+const MATH_TYPES = ['すべてランダム','① 波長・周波数','② オーム・電力','③ 並列抵抗','④ 蓄電池の直並列','⑤ AM変調度','⑥ 見通し距離','⑦ レーダー＆dB'];
+
+function genMath() {
+  const t = mathType === 0 ? (1 + Math.floor(Math.random() * 7)) : mathType;
+  mathUser = ''; mathChecked = false;
+  if (t === 1) {
+    const pairs = [[150,2],[120,2.5],[300,1],[100,3],[60,5],[125,2.4]];
+    const [f, lam] = pairs[Math.floor(Math.random() * pairs.length)];
+    mathProb = { title:'波長計算', q:`周波数 ${f} MHz の電波の自由空間における波長は何 m か？`, ans: String(lam), unit:'m',
+      step:`公式 λ ＝ 300 ÷ f(MHz) より、300 ÷ ${f} ＝ ${lam} m` };
+  } else if (t === 2) {
+    const v = [12, 24, 36][Math.floor(Math.random() * 3)];
+    const r = [3, 4, 6][Math.floor(Math.random() * 3)];
+    const i = v / r, p = v * i;
+    mathProb = { title:'消費電力', q:`電圧 ${v} V の電源に ${r} Ω の抵抗をつないだときの消費電力は何 W か？`, ans: String(p), unit:'W',
+      step:`① I ＝ V÷R ＝ ${v}÷${r} ＝ ${i} A\n② P ＝ V×I ＝ ${v}×${i} ＝ ${p} W` };
+  } else if (t === 3) {
+    const pairs = [[6,3,2],[12,4,3],[10,10,5],[6,6,3],[15,10,6],[12,6,4]];
+    const [r1,r2,ans] = pairs[Math.floor(Math.random() * pairs.length)];
+    mathProb = { title:'並列合成抵抗', q:`${r1} Ω と ${r2} Ω の抵抗を並列接続した合成抵抗は何 Ω か？`, ans: String(ans), unit:'Ω',
+      step:`並列2抵抗＝積÷和 ＝ (${r1}×${r2}) ÷ (${r1}＋${r2}) ＝ ${r1*r2} ÷ ${r1+r2} ＝ ${ans} Ω` };
+  } else if (t === 4) {
+    const isSer = Math.random() > 0.5;
+    const n = [2, 3][Math.floor(Math.random() * 2)];
+    mathProb = isSer
+      ? { title:'蓄電池（直列）', q:`12V・20Ahの蓄電池を ${n}個「直列」につないだときの電圧は何 V か？`, ans: String(12*n), unit:'V', step:`直列は電圧が足し算：12V × ${n} ＝ ${12*n} V（容量は20Ahのまま）` }
+      : { title:'蓄電池（並列）', q:`12V・20Ahの蓄電池を ${n}個「並列」につないだときの容量は何 Ah か？`, ans: String(20*n), unit:'Ah', step:`並列は容量が足し算：20Ah × ${n} ＝ ${20*n} Ah（電圧は12Vのまま）` };
+  } else if (t === 5) {
+    const pairs = [[120,40,50],[150,50,50],[160,40,60],[180,20,80],[140,60,40]];
+    const [mx,mn,m] = pairs[Math.floor(Math.random() * pairs.length)];
+    mathProb = { title:'AM変調度', q:`AM波の最大振幅が ${mx}、最小振幅が ${mn} のとき、変調度は何 ％ か？`, ans: String(m), unit:'%',
+      step:`m ＝ (差)÷(和)×100 ＝ (${mx}−${mn})÷(${mx}＋${mn})×100 ＝ ${mx-mn}÷${mx+mn}×100 ＝ ${m} %` };
+  } else if (t === 6) {
+    const pairs = [[100,10000,453],[100,2500,247],[25,10000,433],[16,10000,428]];
+    const [h1,h2,d] = pairs[Math.floor(Math.random() * pairs.length)];
+    mathProb = { title:'VHF見通し距離', q:`高さ ${h1} m の地上局と高度 ${h2} m の航空機の見通し距離は約何 km か？（整数で回答）`, ans: String(d), unit:'km',
+      step:`d ≒ 4.12×(√${h1}＋√${h2}) ＝ 4.12×(${Math.sqrt(h1)}＋${Math.sqrt(h2)}) ＝ 4.12×${Math.sqrt(h1)+Math.sqrt(h2)} ≒ ${d} km` };
+  } else {
+    if (Math.random() > 0.5) {
+      const us = [100, 200, 300, 400][Math.floor(Math.random() * 4)];
+      const km = (us * 150) / 1000;
+      mathProb = { title:'レーダー距離', q:`一次レーダーのパルス往復時間が ${us} μs のとき、目標までの距離は何 km か？`, ans: String(km), unit:'km',
+        step:`R(m) ＝ 往復時間(μs)×150 ＝ ${us}×150 ＝ ${us*150} m ＝ ${km} km` };
+    } else {
+      const pairs = [[2,3],[4,6],[10,10],[20,13],[100,20]];
+      const [mul,db] = pairs[Math.floor(Math.random() * pairs.length)];
+      mathProb = { title:'デシベル換算', q:`電力が ${mul} 倍になったとき、デシベルで表すと何 dB の増加か？`, ans: String(db), unit:'dB',
+        step:`電力比：2倍=+3dB、4倍=+6dB、10倍=+10dB、20倍(10×2)=+13dB、100倍=+20dB` };
+    }
+  }
+}
+
+function renderMathDrill(body) {
+  if (!mathProb) genMath();
+  const ok = mathChecked && Number(mathUser) === Number(mathProb.ans);
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <span style="font-size:15px;font-weight:800;">🧮 電卓なし暗算ドリル</span>
+        <select class="select" style="width:auto;" onchange="mathType=Number(this.value);genMath();render()">
+          ${MATH_TYPES.map((n,i)=>`<option value="${i}" ${mathType===i?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </div>
+      <div style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:12px;">
+        <span class="badge" style="margin-bottom:6px;">${mathProb.title}</span>
+        <div style="font-size:15px;font-weight:800;">${mathProb.q}</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+        <input type="number" step="any" class="input" value="${esc(mathUser)}" oninput="mathUser=this.value" placeholder="数値を入力（暗算で！）" style="flex:1;font-weight:800;">
+        <span style="font-weight:800;">${mathProb.unit}</span>
+        <button class="btn btn-primary" onclick="mathChecked=true;render()">判定</button>
+      </div>
+      ${mathChecked ? `
+        <div class="exp-box ${ok?'exp-1':'exp-3'}">
+          <div style="font-weight:800;margin-bottom:4px;">${ok ? '⭕ 正解！暗算バッチリです！' : `❌ 正解は ${mathProb.ans} ${mathProb.unit} です`}</div>
+          <div style="white-space:pre-line;">${mathProb.step}</div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="genMath();render()">次の計算問題へ →</button>
+      ` : ''}
+    </div>
+  `;
+}
+
+/* ============================================================================
+   8. VIEW 3: OFFICIAL MOCK EXAM (24Q, 60 MIN)
+   ============================================================================ */
+let ex = { st: 'idle', qs: [], ans: {}, flags: {}, idx: 0, sec: 3600, timer: null };
+
+function startExam() {
+  const eng = QUESTIONS.filter(q => q.cat.startsWith('eng')).sort(() => Math.random() - 0.5).slice(0, 12);
+  const law = QUESTIONS.filter(q => q.cat.startsWith('law')).sort(() => Math.random() - 0.5).slice(0, 12);
+  ex = { st: 'run', qs: [...eng, ...law], ans: {}, flags: {}, idx: 0, sec: 3600, timer: null };
+  ex.timer = setInterval(() => {
+    ex.sec--;
+    const el = document.getElementById('exTimer');
+    if (el) el.textContent = fmtTime(ex.sec);
+    if (ex.sec <= 0) finishExam();
+  }, 1000);
+  render();
+}
+
+function finishExam() {
+  clearInterval(ex.timer);
+  ex.st = 'done';
+  let engOk = 0, lawOk = 0;
+  ex.qs.forEach((q, i) => {
+    const ok = ex.ans[i] === q.ans;
+    if (i < 12 && ok) engOk++;
+    if (i >= 12 && ok) lawOk++;
+    recordAnswer(q.id, ok, true);
+  });
+  state.examHistory.unshift({
+    date: new Date().toLocaleDateString('ja-JP'),
+    eng: engOk, law: lawOk, pass: engOk >= 8 && lawOk >= 8
+  });
+  if (state.examHistory.length > 12) state.examHistory.pop();
+  saveState();
+  render();
+}
+
+function renderExam(root) {
+  if (ex.st === 'idle') {
+    root.innerHTML = `
+      <div class="card">
+        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">⏱ 本番形式 模擬試験</div>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 14px;">無線工学12問＋法規12問（計24問・制限時間60分・電卓不可）。<strong>両科目とも8問以上正解（40点/60点以上）</strong>で合格判定となります。</p>
+        <button class="btn btn-primary btn-full" onclick="startExam()">模擬試験をスタートする</button>
+      </div>
+      ${state.examHistory.length ? `
+        <div class="card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:8px;">過去の模試履歴</div>
+          ${state.examHistory.map(h => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);margin-bottom:6px;font-size:12px;">
+              <span>${h.date}</span>
+              <span>工学 <strong>${h.eng}/12</strong> ・ 法規 <strong>${h.law}/12</strong></span>
+              <span class="badge ${h.pass?'badge-ok':'badge-ng'}">${h.pass?'合格':'不合格'}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+    return;
+  }
+
+  if (ex.st === 'run') {
+    const q = ex.qs[ex.idx];
+    const sel = ex.ans[ex.idx];
+    root.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;margin-bottom:12px;">
+        <span style="font-size:12px;font-weight:800;">${ex.idx<12?'無線工学':'法規'} 第${ex.idx+1}問 / 24</span>
+        <span id="exTimer" style="font-family:monospace;font-size:16px;font-weight:800;color:#fbbf24;">${fmtTime(ex.sec)}</span>
+        <button class="btn btn-danger btn-sm" onclick="openModal('採点して終了','現在の解答で模擬試験を終了して採点しますか？',finishExam)">終了・採点</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="badge ${ex.idx>=12?'badge-law':''}">${ex.idx<12?'無線工学':'法規'}</span>
+          <button class="btn btn-sm ${ex.flags[ex.idx]?'btn-warn':'btn-soft'}" onclick="ex.flags[${ex.idx}]=!ex.flags[${ex.idx}];render()">${ex.flags[ex.idx]?'🚩 要見直し':'⚑ フラグ'}</button>
+        </div>
+        <div style="font-size:15px;font-weight:800;margin-bottom:10px;">${esc(q.q)}</div>
+        ${q.svg && SVGS[q.svg] ? `<div class="svg-wrap">${SVGS[q.svg]}</div>` : ''}
+        ${q.choices.map((ch, i) => `
+          <button class="choice-btn ${sel===i?'selected':''}" onclick="ex.ans[${ex.idx}]=${i};render()">
+            <span class="choice-num">${i+1}</span><span>${esc(ch)}</span>
+          </button>
+        `).join('')}
+        <div style="display:flex;justify-content:space-between;margin-top:12px;">
+          <button class="btn btn-soft btn-sm" ${ex.idx===0?'disabled':''} onclick="ex.idx--;render()">← 前へ</button>
+          <button class="btn btn-primary btn-sm" onclick="if(ex.idx<23){ex.idx++;render()}else{openModal('採点確認','最後の問題です。採点しますか？',finishExam)}">${ex.idx<23?'次へ →':'採点する'}</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">問題ジャンプ（1〜12:工学 / 13〜24:法規）</div>
+        <div class="jump-grid">
+          ${ex.qs.map((_, i) => `
+            <button onclick="ex.idx=${i};render()" class="btn btn-sm ${ex.idx===i?'btn-primary':(ex.flags[i]?'btn-warn':(ex.ans[i]!==undefined?'btn-success':'btn-soft'))}" style="padding:6px 0;">${i+1}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const engOk = ex.qs.slice(0,12).filter((q,i) => ex.ans[i] === q.ans).length;
+  const lawOk = ex.qs.slice(12,24).filter((q,i) => ex.ans[i+12] === q.ans).length;
+  const pass = engOk >= 8 && lawOk >= 8;
+  root.innerHTML = `
+    <div class="card" style="text-align:center;border:2px solid ${pass?'var(--success)':'var(--danger)'};">
+      <div style="font-size:22px;font-weight:800;color:${pass?'var(--success)':'var(--danger)'};">${pass ? '🎉 合格ライン突破！' : '惜しい！あと一歩'}</div>
+      <div style="font-size:14px;font-weight:800;margin:8px 0;">無線工学：${engOk}/12問 (${engOk*5}点) ／ 法規：${lawOk}/12問 (${lawOk*5}点)</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">※結果はSM-2間隔反復に自動反映されました</div>
+      <button class="btn btn-primary btn-sm" onclick="ex.st='idle';render()">模試トップへ戻る</button>
+    </div>
+    ${ex.qs.map((q, i) => {
+      const ok = ex.ans[i] === q.ans;
+      return `
+        <div class="card" style="border-left:4px solid ${ok?'var(--success)':'var(--danger)'};">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+            <span>第${i+1}問（${i<12?'工学':'法規'}）</span>
+            <span style="color:${ok?'var(--success)':'var(--danger)'};">${ok?'⭕ 正解':'❌ 不正解'}</span>
+          </div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px;">${esc(q.q)}</div>
+          <div style="font-size:12px;margin-bottom:6px;">正解：<strong>${esc(q.choices[q.ans])}</strong> ${!ok?`（あなた：${ex.ans[i]!==undefined?esc(q.choices[ex.ans[i]]):'未解答'}）`:''}</div>
+          <div class="exp-box exp-2" style="margin:0;">💡 ${esc(q.concl)} ${esc(q.tip)}</div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+/* ============================================================================
+   9. VIEW 4: OFFICIAL PRACTICAL EXAM TRAINER (電気通信術 -3/-1 SCORING)
+   ============================================================================ */
+let phTab = 'recv'; // recv | send | table
+let rv = { len: 25, speed: 50, target: '', boxes: [], playing: false, graded: false, timer: null };
+let sd = { target: '', sec: 120, run: false, kana: true, paceIdx: -1, timer: null, paceTimer: null };
+
+function randAlpha(n) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += PHONETIC_ALPHA[Math.floor(Math.random() * 26)][0];
+  return s;
+}
+
+function stopAudio() {
+  rv.playing = false; sd.run = false; sd.paceIdx = -1;
+  clearTimeout(rv.timer); clearInterval(sd.timer); clearInterval(sd.paceTimer);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function speakWord(word) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-US'; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function startRecv() {
+  stopAudio();
+  rv.target = randAlpha(rv.len);
+  rv.boxes = Array(rv.len).fill('');
+  rv.graded = false;
+  rv.playing = true;
+  render();
+
+  const baseMs = Math.round(60000 / rv.speed);
+  let i = 0;
+  function step() {
+    if (!rv.playing || i >= rv.target.length) { rv.playing = false; render(); return; }
+    const ch = rv.target[i];
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(ALPHA_MAP[ch].word);
+      u.lang = 'en-US'; u.rate = rv.speed === 60 ? 1.05 : 0.9;
+      window.speechSynthesis.speak(u);
+    }
+    i++;
+    const wait = (i % 5 === 0) ? Math.round(baseMs * 1.45) : baseMs;
+    rv.timer = setTimeout(step, wait);
+  }
+  step();
+}
+
+function startSend() {
+  stopAudio();
+  if (!sd.target) sd.target = randAlpha(100);
+  sd.sec = 120; sd.run = true; sd.paceIdx = 0;
+  render();
+  sd.timer = setInterval(() => {
+    sd.sec--;
+    const el = document.getElementById('sdTimer');
+    if (el) el.textContent = fmtTime(sd.sec);
+    if (sd.sec <= 0) { stopAudio(); toast('2分間終了！「おわり」と言えましたか？'); render(); }
+  }, 1000);
+  sd.paceTimer = setInterval(() => {
+    sd.paceIdx++;
+    if (sd.paceIdx >= 20) { clearInterval(sd.paceTimer); return; }
+    document.querySelectorAll('.ph-cell').forEach((el, idx) => el.classList.toggle('pace-active', idx === sd.paceIdx));
+  }, 6000); // 5 chars per 6 sec = 50 chars/min
+}
+
+function renderPhonetic(root) {
+  if (!sd.target) sd.target = randAlpha(100);
+  if (rv.boxes.length !== rv.len) rv.boxes = Array(rv.len).fill('');
+  let body = '';
+
+  if (phTab === 'recv') {
+    let scoreHtml = '';
+    if (rv.graded && rv.target) {
+      let wrongCnt = 0, blankCnt = 0, okCnt = 0;
+      for (let i = 0; i < rv.target.length; i++) {
+        const u = (rv.boxes[i] || '').toUpperCase();
+        if (!u) blankCnt++;
+        else if (u === rv.target[i]) okCnt++;
+        else wrongCnt++;
+      }
+      // Official Japan Radio Association Scoring: -3 pts wrong, -1 pt blank (scaled for 25-char mode)
+      const scale = 100 / rv.len;
+      const deduct = Math.round((wrongCnt * 3 + blankCnt * 1) * (rv.len === 100 ? 1 : scale / 1));
+      const pts = Math.max(0, 100 - (rv.len === 100 ? (wrongCnt * 3 + blankCnt * 1) : Math.round((wrongCnt * 3 + blankCnt * 1) * 1)));
+      const pass = pts >= 80;
+      scoreHtml = `
+        <div class="exp-box ${pass?'exp-1':'exp-3'}" style="margin-top:12px;">
+          <div style="font-size:15px;font-weight:800;">公式基準採点：${pts}点 / 100点 ${pass?'🎉 合格ライン(80点以上)！':'（80点以上で合格）'}</div>
+          <div style="font-size:12px;margin:4px 0;">正解 ${okCnt}字 ／ 誤字 ${wrongCnt}字（<strong>-3点/字</strong>） ／ 脱字・空欄 ${blankCnt}字（<strong>-1点/字</strong>）</div>
+          <div style="font-size:11px;color:var(--text-sub);">💡 戦略：聞き逃したら無理に書かず<strong>空欄(-1点)にして次へ進む</strong>方が、ズレて誤字(-3点)を連発するより圧倒的に高得点になります！</div>
+          <div style="font-family:monospace;font-size:12px;margin-top:6px;word-break:break-all;">正解：${rv.target.match(/.{1,5}/g).join(' ')}</div>
+        </div>
+      `;
+    }
+    const groups = rv.len / 5;
+    body = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span style="font-size:14px;font-weight:800;">🎧 受話シミュレーター（公式基準採点）</span>
+          <div style="display:flex;gap:6px;">
+            <select class="select" style="width:auto;padding:5px 8px;font-size:12px;" onchange="rv.len=Number(this.value);rv.boxes=Array(rv.len).fill('');rv.graded=false;render()">
+              <option value="25" ${rv.len===25?'selected':''}>練習 25字</option>
+              <option value="100" ${rv.len===100?'selected':''}>本番 100字</option>
+            </select>
+            <select class="select" style="width:auto;padding:5px 8px;font-size:12px;" onchange="rv.speed=Number(this.value)">
+              <option value="40" ${rv.speed===40?'selected':''}>初級 40字/分</option>
+              <option value="50" ${rv.speed===50?'selected':''}>本番 50字/分</option>
+              <option value="60" ${rv.speed===60?'selected':''}>高速 60字/分</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="startRecv()">${rv.playing?'🔊 再生中...':'▶ 音声スタート'}</button>
+          <button class="btn btn-soft" onclick="stopAudio();render()">停止</button>
+          <button class="btn btn-success" onclick="stopAudio();rv.graded=true;render()">公式採点</button>
+        </div>
+        <div class="ph-grid">
+          ${Array.from({length: groups}, (_, g) => `
+            <div class="ph-cell">
+              <div style="font-size:10px;font-weight:700;color:var(--text-muted);">第${g+1}組</div>
+              <div class="char-box-row">
+                ${Array.from({length: 5}, (_, k) => {
+                  const idx = g * 5 + k;
+                  return `<input maxlength="1" class="char-box" id="cb_${idx}" value="${esc(rv.boxes[idx]||'')}" oninput="onBoxInput(${idx},this.value)">`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${scoreHtml}
+      </div>
+    `;
+  } else if (phTab === 'send') {
+    const groups = sd.target.match(/.{1,5}/g) || [];
+    body = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:14px;font-weight:800;">🗣 送話トレーナー（100字・2分間）</span>
+          <span id="sdTimer" style="font-family:monospace;font-size:18px;font-weight:800;color:var(--primary);">${fmtTime(sd.sec)}</span>
+        </div>
+        <div class="exp-box exp-4" style="font-size:12px;margin-bottom:10px;">
+          <strong>本番の公式作法：</strong>開始時は「<strong>始めます</strong>」「<strong>本文</strong>」→ 終了時は「<strong>おわり</strong>」（※「ます」は付けない！）。言い間違えたら「<strong>訂正</strong>」と言って<strong>2〜3文字前から</strong>読み直す。
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;">
+          <button class="btn btn-primary btn-sm" onclick="startSend()">▶ 2分ペースメーカー開始</button>
+          <button class="btn btn-soft btn-sm" onclick="stopAudio();render()">停止</button>
+          <button class="btn btn-soft btn-sm" onclick="stopAudio();sd.target=randAlpha(100);sd.sec=120;render()">🔄 新しい100字</button>
+          <label style="font-size:12px;font-weight:700;margin-left:auto;">
+            <input type="checkbox" ${sd.kana?'checked':''} onchange="sd.kana=this.checked;render()"> カタカナガイド
+          </label>
+        </div>
+        <div class="ph-grid">
+          ${groups.map((g, idx) => `
+            <div class="ph-cell ${sd.paceIdx===idx?'pace-active':''}">
+              <div style="font-size:10px;font-weight:700;color:var(--text-muted);">第${idx+1}組</div>
+              <div style="font-family:monospace;font-size:17px;font-weight:800;letter-spacing:2px;">${g}</div>
+              ${sd.kana ? `<div style="font-size:10px;color:var(--primary);margin-top:3px;">${g.split('').map(c=>ALPHA_MAP[c].kana).join('・')}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    body = `
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">📖 ICAO 欧文通話表（タップで音声再生）</div>
+        <div class="grid-3">
+          ${PHONETIC_ALPHA.map(p => `
+            <button onclick="speakWord('${p[1]}')" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;">
+              <strong style="font-family:monospace;font-size:15px;color:var(--primary);">${p[0]}</strong>
+              <strong>${p[1]}</strong>
+              <span style="color:var(--text-muted);">${p[2]} 🔊</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">🔢 航空無線の数字（ファイフ・ナイナーに注意！）</div>
+        <div class="grid-3">
+          ${PHONETIC_NUMS.map(p => `
+            <button onclick="speakWord('${p[1]}')" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--warn-soft);border:1px solid var(--border);font-size:12px;">
+              <strong style="font-family:monospace;font-size:15px;">${p[0]}</strong>
+              <strong>${p[1]}</strong>
+              <span>${p[2]} 🔊</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  root.innerHTML = `
+    <div class="subtabs">
+      <button class="subtab ${phTab==='recv'?'active':''}" onclick="stopAudio();phTab='recv';render()">🎧 受話（公式採点）</button>
+      <button class="subtab ${phTab==='send'?'active':''}" onclick="stopAudio();phTab='send';render()">🗣 送話トレーナー</button>
+      <button class="subtab ${phTab==='table'?'active':''}" onclick="stopAudio();phTab='table';render()">📖 通話表・数字</button>
+    </div>
+    ${body}
+  `;
+}
+
+function onBoxInput(idx, val) {
+  const clean = (val || '').toUpperCase().replace(/[^A-Z]/g, '');
+  rv.boxes[idx] = clean;
+  const cur = document.getElementById('cb_' + idx);
+  if (cur) cur.value = clean;
+  if (clean && idx + 1 < rv.len) {
+    const nxt = document.getElementById('cb_' + (idx + 1));
+    if (nxt) nxt.focus();
+  }
+}
+
+/* ============================================================================
+   10. VIEW 5: CHEAT SHEET (RED SHEET) + 40 FLASHCARDS + SYNC & SETTINGS
+   ============================================================================ */
+let toolsTab = 'cheat'; // cheat | cards | sync
+let redOn = false, cheatQ = '';
+let fcIdx = 0, fcFlip = false, fcFilt = 'all';
+
+const CHEAT_SECTIONS = [
+  {
+    title: '① 【最重要】2025年10月 電波法改正（令和7年法律第27号）',
+    items: [
+      { h: '紙の「無線局免許状」の廃止', b: '従来の紙の免許状は廃止され、電子的な「<span class="red-mask">免許記録</span>（電磁的記録）」へ移行。総務大臣は作成通知を行い、有効期間中はいつでも閲覧できるようにする。' },
+      { h: '紙の証明が必要な場合', b: '総務大臣に請求して「<span class="red-mask">免許事項証明書</span>」の交付を受けられる。' },
+      { h: '備付書類の4方法と存続書類', b: '免許記録の備付は①<span class="red-mask">電子閲覧</span> ②<span class="red-mask">電子写し</span> ③<span class="red-mask">印刷物</span> ④<span class="red-mask">免許事項証明書</span>のいずれか。<span class="red-mask">正確な時計</span>と<span class="red-mask">無線業務日誌</span>（2年保存）は廃止されず存続！' }
+    ]
+  },
+  {
+    title: '② 電卓なし頻出公式＆暗算テーブル',
+    items: [
+      { h: '波長・1/4波長', b: 'λ(m) ＝ <span class="red-mask">300</span> ÷ f(MHz) ／ 1/4波長 ＝ λ ÷ <span class="red-mask">4</span>（例：150MHz→2m、1/4波長→0.5m）' },
+      { h: 'VHF見通し距離', b: 'd(km) ≒ <span class="red-mask">4.12</span> × (√h1 ＋ √h2) ※h1=100m, h2=10000m → 約<span class="red-mask">453km</span>' },
+      { h: 'AM変調度・帯域幅', b: 'm ＝ (<span class="red-mask">Amax−Amin</span>)÷(<span class="red-mask">Amax＋Amin</span>)×100(%) ／ A3E帯域幅＝<span class="red-mask">2×fm</span>（J3Eは1×fm）' },
+      { h: 'dB電力比・レーダー・VSWR・抵抗', b: '2倍=<span class="red-mask">+3dB</span>・4倍=<span class="red-mask">+6dB</span>・10倍=<span class="red-mask">+10dB</span>・100倍=<span class="red-mask">+20dB</span> ／ レーダーR(m)=往復μs×<span class="red-mask">150</span> ／ VSWR=<span class="red-mask">大÷小</span>(整合=<span class="red-mask">1</span>) ／ 並列2抵抗=<span class="red-mask">積÷和</span>' }
+    ]
+  },
+  {
+    title: '③ 法規の絶対暗記数値・優先順位7段階・スコーク・電波の型式',
+    items: [
+      { h: '優先順位7段階＆NOTAM', b: '①<span class="red-mask">遭難</span> ＞ ②<span class="red-mask">緊急</span> ＞ ③<span class="red-mask">無線方向探知</span> ＞ ④<span class="red-mask">安全運航</span> ＞ ⑤<span class="red-mask">気象</span> ＞ ⑥<span class="red-mask">正常運航</span> ＞ ⑦その他。NOTAMは「<span class="red-mask">緊急通信に次いで</span>」優先可！' },
+      { h: '3大緊急通信と沈黙', b: '遭難=<span class="red-mask">メーデー</span> / 緊急=<span class="red-mask">パン・パン</span> / 安全=<span class="red-mask">セキュリテ</span>（各3回）。沈黙=<span class="red-mask">シランス・メーデー</span>、解除=<span class="red-mask">シランス・フィニ</span>、中継=<span class="red-mask">メーデー・リレー</span>。' },
+      { h: 'スコーク＆電波の型式', b: '<span class="red-mask">7500</span>=ハイジャック / <span class="red-mask">7600</span>=無線故障 / <span class="red-mask">7700</span>=緊急事態。型式：<span class="red-mask">A3E</span>=AM電話、<span class="red-mask">J3E</span>=SSB、<span class="red-mask">F3E</span>=FM、<span class="red-mask">P0N</span>=レーダー。' },
+      { h: '重要数字まとめ', b: '航空特=<span class="red-mask">50W以下</span>・<span class="red-mask">25,010kHz以上</span>・国内・非運送事業 ／ 免許=<span class="red-mask">5年</span>(義務局は<span class="red-mask">無期限</span>) ／ 再免許=<span class="red-mask">3〜6ヶ月前</span> ／ 定期検査=<span class="red-mask">1年</span> ／ 日誌=<span class="red-mask">2年</span> ／ 免許証返納=<span class="red-mask">10日</span> ／ 試験電波=<span class="red-mask">10秒以内</span> ／ 再呼出=<span class="red-mask">10秒</span> ／ 緊急聴守=<span class="red-mask">3分</span> ／ 停止処分=<span class="red-mask">3ヶ月以内</span> ／ 虚偽遭難=<span class="red-mask">3ヶ月〜10年懲役</span>。' }
+    ]
+  },
+  {
+    title: '④ 頻出略語クイック一覧',
+    items: [
+      { h: '航行援助・レーダー', b: '<strong>VOR</strong>(108-117.95MHz・磁方位) / <strong>DME</strong>(UHF・斜距離) / <strong>ILS</strong>(着陸誘導・マーカー75MHz) / <strong>PSR</strong>(一次反射) / <strong>SSR</strong>(二次応答1030/1090MHz) / <strong>ACAS</strong>(衝突防止) / <strong>ELT</strong>(救命406+121.5MHz) / <strong>NOTAM</strong>(航空情報)' },
+      { h: '機器・回路', b: '<strong>AGC</strong>(音量一定) / <strong>SQ</strong>(無信号雑音消去) / <strong>VSWR</strong>(電圧定在波比) / <strong>FET</strong>(ゲート・ドレイン・ソース) / <strong>PLL</strong>(周波数シンセサイザ)' }
+    ]
+  },
+  {
+    title: '⑤ 電気通信術（実技）本番作法＆減点回避チェックリスト',
+    items: [
+      { h: '公式採点ルール（80点以上合格）', b: '100点満点から、誤字・冗字は<span class="red-mask">-3点</span>、脱字（空欄）は<span class="red-mask">-1点</span>。聞き逃したら<strong>空欄にして次へ</strong>！' },
+      { h: '送話の合図と訂正', b: '開始：「<span class="red-mask">始めます</span>」「<span class="red-mask">本文</span>」 → 終了：「<span class="red-mask">おわり</span>」（※「ます」なし）。間違いは「<span class="red-mask">訂正</span>」と言って<strong>2〜3文字前から</strong>やり直す。' }
+    ]
+  }
+];
+
+function renderTools(root) {
+  let body = '';
+  if (toolsTab === 'cheat') {
+    const q = cheatQ.trim().toLowerCase();
+    body = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span style="font-size:15px;font-weight:800;">📖 試験直前チートシート</span>
+          <button class="btn btn-sm ${redOn?'btn-danger':'btn-soft'}" onclick="redOn=!redOn;render()">${redOn?'🟥 赤シート ON（タップでめくる）':'⬜ 赤シート OFF'}</button>
+        </div>
+        <input class="input" style="margin-bottom:12px;" value="${esc(cheatQ)}" oninput="cheatQ=this.value;render()" placeholder="キーワード検索（例: 免許記録, 7500, 10秒, NOTAM...）">
+        <div class="${redOn?'red-sheet-on':''}">
+          ${CHEAT_SECTIONS.map(sec => {
+            const its = sec.items.filter(it => !q || (it.h + it.b).toLowerCase().includes(q));
+            if (!its.length) return '';
+            return `
+              <div style="margin-bottom:14px;">
+                <div style="font-size:13px;font-weight:800;color:var(--primary);border-bottom:2px solid var(--primary-soft);padding-bottom:4px;margin-bottom:8px;">${sec.title}</div>
+                ${its.map(it => `
+                  <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);margin-bottom:7px;font-size:12.5px;">
+                    <div style="font-weight:800;margin-bottom:3px;">🔹 ${it.h}</div>
+                    <div>${it.b}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if (toolsTab === 'cards') {
+    const list = FLASHCARDS.filter(c => {
+      const st = state.flashcards[c.id] || 'learning';
+      if (fcFilt === 'known') return st === 'known';
+      if (fcFilt === 'learning') return st !== 'known';
+      return true;
+    });
+    if (fcIdx >= list.length) fcIdx = 0;
+    const cur = list[fcIdx];
+    const knownCnt = FLASHCARDS.filter(c => state.flashcards[c.id] === 'known').length;
+    body = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:15px;font-weight:800;">🗂 暗記カード（全40語）</span>
+          <span class="badge badge-ok">覚えた ${knownCnt}/40</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:12px;">
+          ${[['all','すべて'],['learning','まだ不安'],['known','覚えた']].map(([f,l]) => `
+            <button class="btn btn-sm ${fcFilt===f?'btn-primary':'btn-soft'}" onclick="fcFilt='${f}';fcIdx=0;fcFlip=false;render()">${l}</button>
+          `).join('')}
+        </div>
+        ${cur ? `
+          <div class="flashcard" onclick="fcFlip=!fcFlip;render()">
+            <span class="badge" style="margin-bottom:10px;">${cur.cat} (${fcIdx+1}/${list.length})</span>
+            <div style="font-size:17px;font-weight:800;">${esc(cur.front)}</div>
+            ${fcFlip
+              ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);width:100%;font-size:14px;font-weight:800;white-space:pre-line;">${esc(cur.back)}</div>`
+              : `<div style="margin-top:14px;font-size:12px;color:var(--text-muted);">タップして答えをめくる</div>`}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="fcIdx=(fcIdx-1+${list.length})%${list.length};fcFlip=false;render()">← 前へ</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-warn btn-sm" onclick="state.flashcards['${cur.id}']='learning';saveState();fcIdx=(fcIdx+1)%${list.length};fcFlip=false;render()">△ 不安</button>
+              <button class="btn btn-success btn-sm" onclick="state.flashcards['${cur.id}']='known';saveState();fcIdx=(fcIdx+1)%${list.length};fcFlip=false;render()">◎ 覚えた</button>
+            </div>
+            <button class="btn btn-soft btn-sm" onclick="fcIdx=(fcIdx+1)%${list.length};fcFlip=false;render()">次へ →</button>
+          </div>
+        ` : '<p style="text-align:center;color:var(--text-muted);padding:24px 0;">該当するカードがありません</p>'}
+      </div>
+    `;
+  } else {
+    const isPreviewOrLocal = (location.protocol === 'blob:' || location.protocol === 'file:');
+    body = `
+      <div class="card" style="border:2px solid var(--primary);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-size:15px;font-weight:800;">☁️ 合言葉（同期キー）でスマホ⇔PC自動同期</span>
+          <span class="badge">${esc(cloudMode)}</span>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+          接続状態：<strong>${esc(cloudStatus)}</strong> ／ 実行環境：<strong>${isPreviewOrLocal ? 'プレビュー・ローカル' : 'Web公開 (' + location.host + ')'}</strong>
+        </div>
+        <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">4文字以上の合言葉を設定すると、スマホとPCで学習履歴・ブックマーク・SM-2予定をリアルタイム自動同期できます。</p>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <input id="skInput" class="input" value="${esc(syncKey)}" placeholder="例: hayato" style="flex:1;font-weight:800;">
+          <button class="btn btn-primary btn-sm" onclick="applySync()">同期開始</button>
+        </div>
+        ${syncKey ? `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <button class="btn btn-success btn-sm" onclick="copySyncUrl()">🔗 同期URL（?key=...）をコピー</button>
+            <button class="btn btn-soft btn-sm" onclick="clearSync()">合言葉を解除</button>
+          </div>
+        ` : ''}
+
+        <details style="margin-top:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;">
+          <summary style="font-size:12px;font-weight:800;cursor:pointer;">🔧 独自Firebase設定をブラウザに直接貼り付けてテスト・接続</summary>
+          <p style="font-size:11px;color:var(--text-sub);margin:8px 0;">Firebaseコンソールの <code>firebaseConfig</code>（JSオブジェクト形式またはJSON形式）をそのまま貼り付けて接続テストできます。恒久的に使う場合はHTML内の <code>USER_FIREBASE_CONFIG</code> に貼り付けてください。</p>
+          <textarea id="fbCfgInput" class="textarea" rows="4" placeholder='{ apiKey: "AIza...", authDomain: "...", projectId: "...", ... }' style="font-family:monospace;font-size:11px;margin-bottom:8px;">${customFbConfig ? esc(JSON.stringify(customFbConfig, null, 2)) : ''}</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="applyCustomFirebase()">接続テスト＆適用</button>
+            ${customFbConfig ? `<button class="btn btn-soft btn-sm" onclick="clearCustomFirebase()">カスタム設定を解除</button>` : ''}
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px;">💾 JSONバックアップ・復元（環境移行用）</div>
+        <p style="font-size:11px;color:var(--text-sub);margin:0 0 10px;">GeminiプレビューからGitHub Pages等へ移行する際は、ここでJSON保存／コピーして新環境で読み込むと学習履歴を1回で引っ越しできます。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-soft btn-sm" onclick="exportJson()">📥 JSONファイル保存</button>
+          <button class="btn btn-soft btn-sm" onclick="copyText(JSON.stringify(state),'JSONをコピーしました')">📋 コピー</button>
+          <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+            📂 JSONファイル読込
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonFile(this)">
+          </label>
+        </div>
+        <textarea id="impJson" class="textarea" rows="3" placeholder='{"progress":...}' style="margin-bottom:8px;font-family:monospace;"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="importJson()">📤 テキストから復元</button>
+      </div>
+
+      <div class="card" style="border-color:var(--danger);">
+        <button class="btn btn-danger btn-sm" onclick="openModal('データ初期化','すべての学習履歴・ブックマーク・診断データを初期化しますか？',()=>{state=defaultState();saveState();toast('初期化しました');switchView('home');})">⚠️ すべての学習データを初期化</button>
+      </div>
+    `;
+  }
+
+  root.innerHTML = `
+    <div class="subtabs">
+      <button class="subtab ${toolsTab==='cheat'?'active':''}" onclick="toolsTab='cheat';render()">📖 チートシート</button>
+      <button class="subtab ${toolsTab==='cards'?'active':''}" onclick="toolsTab='cards';render()">🗂 暗記カード(40)</button>
+      <button class="subtab ${toolsTab==='sync'?'active':''}" onclick="toolsTab='sync';render()">☁️ 同期・設定</button>
+    </div>
+    ${body}
+  `;
+
+  if (toolsTab === 'cheat') {
+    root.querySelectorAll('.red-mask').forEach(el => {
+      el.onclick = () => { if (redOn) el.classList.toggle('revealed'); };
+    });
+  }
+}
+
+function applySync() {
+  const v = (document.getElementById('skInput').value || '').trim();
+  if (v.length < 4) return toast('合言葉は4文字以上で入力してください');
+  if (typeof setSyncKeyFn === 'function') setSyncKeyFn(v);
+  else { syncKey = v; toast('オフライン環境のため合言葉を仮設定しました'); render(); }
+}
+function clearSync() {
+  if (typeof setSyncKeyFn === 'function') setSyncKeyFn('');
+  else { syncKey = ''; render(); }
+}
+function copySyncUrl() {
+  if (location.protocol === 'blob:' || location.protocol === 'file:') {
+    toast('現在はプレビュー／ローカル環境のためURL共有できません。GitHub Pages / Cloudflare Pagesへ配置後に有効になります');
+    return;
+  }
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('key', syncKey);
+    copyText(u.toString(), '同期URLをコピーしました！Safariのブックマーク等にご利用ください');
+  } catch (e) { copyText(window.location.href, 'URLをコピーしました'); }
+}
+function parseLooseFirebaseConfig(raw) {
+  const s = (raw || '').trim();
+  const m = s.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('オブジェクト形式が見つかりません');
+  let body = m[0]
+    .replace(/\/\/.*$/gm, '')
+    .replace(/,\s*}/g, '}')
+    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+    .replace(/'([^']*)'/g, '"$1"');
+  const obj = JSON.parse(body);
+  if (!obj.apiKey || !obj.projectId) throw new Error('apiKey または projectId が不足しています');
+  return obj;
+}
+function applyCustomFirebase() {
+  try {
+    const raw = document.getElementById('fbCfgInput').value;
+    customFbConfig = parseLooseFirebaseConfig(raw);
+    toast('Firebase設定を読み込みました。接続を開始します...');
+    if (typeof reconnectCloudFn === 'function') reconnectCloudFn();
+  } catch (e) {
+    toast('設定の解析に失敗しました: ' + e.message);
+  }
+}
+function clearCustomFirebase() {
+  customFbConfig = null;
+  toast('カスタムFirebase設定を解除しました');
+  if (typeof reconnectCloudFn === 'function') reconnectCloudFn();
+}
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kokutoku_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('JSONファイルを保存しました');
+}
+function importJsonFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const p = JSON.parse(String(reader.result || '').trim());
+      if (!p || typeof p.progress !== 'object') throw new Error('bad');
+      state = Object.assign(defaultState(), p);
+      saveState();
+      toast('JSONファイルから学習データを復元しました！');
+      render();
+    } catch (e) { toast('JSONファイルの形式が正しくありません'); }
+  };
+  reader.readAsText(file);
+}
+function importJson() {
+  try {
+    const p = JSON.parse((document.getElementById('impJson').value || '').trim());
+    if (!p || typeof p.progress !== 'object') throw new Error('bad');
+    state = Object.assign(defaultState(), p);
+    saveState();
+    toast('学習データを復元しました！');
+    render();
+  } catch (e) { toast('JSONの形式が正しくありません'); }
+}
+
+/* ============================================================================
+   11. IMMEDIATE INITIAL RENDER (NEVER BLOCKED BY ASYNC / FIREBASE)
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
+  switchView('home');
+});
+</script>
+
+<!-- Isolated Firebase Firestore Realtime Sync Module (3-Tier Fallback: Embedded -> Custom -> Gemini -> Offline) -->
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+function normalizeDocId(s) {
+  return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+}
+
+async function hashKey(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kokutoku150:' + s));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+
+let activeApp = null, activeAuth = null, activeDb = null;
+let ref = null, unsub = null, remoteLock = false, saveT = null, isGeminiMode = false;
+
+async function initCloud() {
+  try {
+    if (unsub) { unsub(); unsub = null; }
+    if (activeApp) { try { await deleteApp(activeApp); } catch (e) {} activeApp = null; }
+
+    let cfg = null;
+    isGeminiMode = false;
+
+    if (USER_FIREBASE_CONFIG && USER_FIREBASE_CONFIG.apiKey && USER_FIREBASE_CONFIG.projectId) {
+      cfg = USER_FIREBASE_CONFIG;
+      cloudMode = '独自Firebase（埋込済）';
+    } else if (customFbConfig && customFbConfig.apiKey && customFbConfig.projectId) {
+      cfg = customFbConfig;
+      cloudMode = '独自Firebase（画面設定）';
+    } else if (typeof __firebase_config !== 'undefined') {
+      cfg = JSON.parse(__firebase_config);
+      isGeminiMode = true;
+      cloudMode = 'Geminiクラウド';
+    } else {
+      cloudMode = 'ローカル保存のみ（オフライン）';
+      cloudStatus = 'オフライン動作中';
+      updateSyncBadge();
+      if (currentView === 'tools') render();
+      return;
+    }
+
+    activeApp = initializeApp(cfg, 'kokutoku_' + Date.now());
+    activeAuth = getAuth(activeApp);
+    activeDb = getFirestore(activeApp);
+
+    if (isGeminiMode && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(activeAuth, __initial_auth_token);
+    } else {
+      await signInAnonymously(activeAuth);
+    }
+
+    if (!activeAuth.currentUser) throw new Error('認証に失敗しました');
+    await attachKey(syncKey);
+  } catch (e) {
+    console.error('Firebase init error:', e);
+    cloudStatus = '接続エラー（オフライン継続）';
+    updateSyncBadge();
+    if (currentView === 'tools') render();
+  }
+}
+
+async function attachKey(key) {
+  if (!activeAuth || !activeAuth.currentUser || !activeDb) return;
+  if (unsub) { unsub(); unsub = null; }
+  syncKey = (key || '').trim();
+
+  try {
+    if (location.protocol !== 'blob:' && location.protocol !== 'file:') {
+      const u = new URL(window.location.href);
+      if (syncKey) u.searchParams.set('key', syncKey); else u.searchParams.delete('key');
+      window.history.replaceState({}, '', u.toString());
+    }
+  } catch (e) {}
+
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+  const uid = activeAuth.currentUser.uid;
+
+  if (syncKey.length >= 4) {
+    if (isGeminiMode) {
+      const id = await hashKey(syncKey);
+      ref = doc(activeDb, 'artifacts', appId, 'public', 'data', 'kokutoku_sync_v2', id);
+    } else {
+      const id = normalizeDocId(syncKey);
+      ref = doc(activeDb, 'kokutoku_sync', id);
+    }
+    const first = await getDoc(ref);
+    if (!first.exists() && Object.keys(state.progress).length > 0) {
+      await setDoc(ref, { ...state, updatedAt: Date.now() }, { merge: true });
+    }
+    unsub = onSnapshot(ref, (snap) => {
+      if (snap.exists()) {
+        remoteLock = true;
+        window._applyRemote(snap.data());
+        remoteLock = false;
+      }
+      cloudStatus = 'リアルタイム同期 ON';
+      updateSyncBadge();
+    }, (err) => {
+      console.error('Snapshot error:', err);
+      cloudStatus = '同期エラー（ルール要確認）';
+      updateSyncBadge();
+    });
+  } else if (isGeminiMode) {
+    ref = doc(activeDb, 'artifacts', appId, 'users', uid, 'study_state', 'v2');
+    const snap = await getDoc(ref);
+    if (snap.exists()) window._applyRemote(snap.data());
+    cloudStatus = 'クラウド自動保存 ON';
+    updateSyncBadge();
+  } else {
+    ref = null;
+    cloudStatus = '合言葉(4文字以上)を入力してください';
+    updateSyncBadge();
+  }
+  if (currentView === 'tools') render();
+}
+
+setSyncKeyFn = async (k) => {
+  await attachKey(k);
+  toast(k ? `合言葉「${k}」で同期開始しました` : '合言葉同期を解除しました');
+};
+
+reconnectCloudFn = async () => {
+  await initCloud();
+};
+
+cloudSaveFn = (st) => {
+  if (!activeAuth || !activeAuth.currentUser || !ref || remoteLock) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    try { await setDoc(ref, { ...st, updatedAt: Date.now() }, { merge: true }); } catch (e) { console.error('Save error:', e); }
+  }, 300);
+};
+
+initCloud();
+</script>
+</body>
+</html>
